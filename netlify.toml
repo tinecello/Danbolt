@@ -40,17 +40,24 @@
   to = "/#kontakt"
   status = 301
 
+# Artikler som har fått ny adresse. NS 8175-artikkelen om skolebygg er utgått
+# og gir bevisst 404.
 [[redirects]]
-  from = "/blogg"
-  to = "/"
+  from = "/blogg/absorpsjon-vs-diffusjon"
+  to = "/blogg/etterklang-og-taletydelighet/"
   status = 301
 
 [[redirects]]
-  from = "/blogg/*"
-  to = "/"
+  from = "/blogg/taletydelighet-sti"
+  to = "/blogg/radgiver-eller-leverandor/"
   status = 301
 
 [[headers]]
   for = "/bilder/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/skrifter/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000"
