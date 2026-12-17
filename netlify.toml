@@ -32,7 +32,7 @@
 
 [[redirects]]
   from = "/lyd-i-kirken"
-  to = "/#om"
+  to = "/boka/"
   status = 301
 
 [[redirects]]
