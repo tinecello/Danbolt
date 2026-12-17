@@ -46,6 +46,11 @@ main{padding:72px 4vw 110px}
 .deler section{border-top:1px solid #c9cbc6;padding-top:20px}
 .deler ol{padding-left:28px;margin:12px 0 0;font-size:15px;color:#56534f}
 .deler li{margin-bottom:4px}
+figure{margin:40px 0}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:#66625e;margin-top:10px}
+ol.steg{padding-left:24px}
+ol.steg li{margin-bottom:16px}
 blockquote{margin:34px 0;padding-left:26px;border-left:2px solid #61554c;font:italic 400 27px/1.4 'Cormorant Garamond',serif}
 .bunn{background:#dedfdb;padding:56px 4vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;font-size:15px}
 .bunn p{margin:0}
