@@ -111,40 +111,6 @@ KIRKER = [
                  ('ottestad-kirke-panel', 'Berøringsskjerm på et lite skap i Ottestad kirke', 'Berøringsskjermen står på skapet med teknikken. Den er alt kirketjeneren trenger å forholde seg til.', True)],
          artikler=[('/blogg/tidsforsinkelse-hoyttalere/', 'Når flere høyttalere gjør talen utydeligere'), ('/teleslynge-i-kirken/', 'Teleslynge i kirken')],
          veiledning='https://kirker.danbolt.no/ottestad-kirke/'),
-    dict(slug='tangen-kirke', navn='Tangen kirke', sted='Tangen', fylke='Innlandet', fellesraad='Stange kirkelige fellesråd',
-         kort='Listeført åttekantet kirke med 450 plasser og galleri på tre sider. Én høyttaler i taket skulle dekke alt.',
-         fakta=[('Kirke', 'Åttekantet kirke, listeført'), ('Sitteplasser', 'Ca. 450'), ('Mål', 'Ca. 16 m på det bredeste, ca. 11,8 m opp i takoppbygget over koret, ca. 2,7 m under galleriet'), ('Etterklangstid', 'Ca. 2,5 sekunder (anslått før målinger)'), ('Oppdragsgiver', 'Stange kirkelige fellesråd'), ('Ferdig', '2026')],
-         ingress='Tangen kirke er et vakkert, åttekantet kirkerom med malte trepaneler og galleri på tre sider. Før var hele kirken dekket av én høyttaler i taket. Nå får både kirkerommet og galleriet tydelig lyd fra ett samlet anlegg.',
-         utfordring=['Én takhengt høyttaler skulle dekke 450 plasser, et åttekantet rom og et galleri på tre sider. Under galleriet er takhøyden bare 2,7 meter, mens det er nesten 12 meter opp i takoppbygget over koret. Ingen enkelt høyttaler kan dekke et slikt rom jevnt.',
-                     'På galleriet sto i tillegg en egen mobil høyttaler som ikke var koblet til resten av anlegget. Lyden derfra gikk derfor ikke til teleslyngen, og kirken hadde i praksis to lydanlegg som måtte betjenes hver for seg.'],
-         losning=['Kirken har fått nye hovedhøyttalere som sender lyden bredt ut i det åttekantede rommet og lite opp mot takoppbygget. Galleriet har fått sin egen sone, tidsjustert mot hovedhøyttalerne, slik at lyden henger sammen i hele kirken.',
-                  'All lyd går nå gjennom én lydprosessor. Teleslyngen har fått ny forsterker og eget signal, slik at alle som bruker høreapparat, hører det samme som resten av menigheten. Det er egen utgang til strømming og inngang for ekstern mikser.',
-                  'De trådløse mikrofonsystemene var gode og ble brukt videre. Det tekniske skapet på galleriet ble også gjenbrukt. Siden kirken er listeført, er høyttalere og føringer plassert så diskret som mulig.'],
-         panel='Kirken bruker den samme typen berøringsskjerm som de andre kirkene i Stange. Kirketjenere og prester som jobber i flere kirker, møter dermed den samme betjeningen overalt.',
-         bilder=[], artikler=[('/blogg/tidsforsinkelse-hoyttalere/', 'Når flere høyttalere gjør talen utydeligere'), ('/teleslynge-i-kirken/', 'Teleslynge i kirken')], veiledning=None),
-    dict(slug='vallset-kirke', navn='Vallset kirke', sted='Vallset', fylke='Innlandet', fellesraad='Stange kirkelige fellesråd',
-         kort='Vernet korskirke i tømmer fra 1850, over 21 meter bred. Fire små høyttalere uten tidsjustering gjorde talen utydelig.',
-         fakta=[('Kirke', 'Korskirke i tømmer fra 1850, vernet'), ('Sitteplasser', 'Ca. 350'), ('Mål', 'Ca. 17 m fra kor til inngang, ca. 21,5 m mellom ytterveggene i korsarmene, takhøyde ca. 5,8 m'), ('Oppdragsgiver', 'Stange kirkelige fellesråd'), ('Ferdig', '2026')],
-         ingress='I Vallset kirke var ikke problemet for lite lyd, men lyd som kom fram til feil tid. Fire små høyttalere spilte samme tale uten tidsjustering. Nå dekker to hovedhøyttalere hele den brede korskirken, og talen er samlet og tydelig.',
-         utfordring=['Kirken var dekket av fire små høyttalere, to foran og to lenger bak, med over åtte meter mellom parene. Alle spilte det samme signalet uten tidsforsinkelse. Stemmen nådde derfor menigheten to ganger med litt mellomrom, og talen ble hul og utydelig der lyden fra parene møttes.',
-                     'Høyttalerne var også for små for et rom som er over 21 meter bredt. I tillegg sto en mobil høyttaler i koråpningen som ikke var koblet til teleslyngen, og forsterkerviften kunne høres ute i kirkerommet.',
-                     'Som det sto i befaringsrapporten: <em>Dette er ikke et volumproblem. Dette er et tidsproblem.</em>'],
-         losning=['Kirken har fått ett samlet anlegg med to hovedhøyttalere som sprer lyden bredt nok til å dekke både hovedskipet og korsarmene, og som sender lite lyd opp mot den malte trehimlingen.',
-                  'En lydprosessor tar seg av nivå, klang og tidsjustering. Teleslyngen får eget signal, og det er egen utgang til strømming. Den mobile høyttaleren er tatt ut av den faste installasjonen og kan brukes til møter og arrangementer utendørs.',
-                  'Det tekniske skapet på galleriet ble gjenbrukt og ryddet, slik at signalveiene nå er enkle å forstå og vedlikeholde.'],
-         panel='Kirken bruker den samme typen berøringsskjerm som de andre kirkene i fellesrådet, med av/på, hovedvolum, mikrofonnivåer og ekstern mikser. Ingen trenger lenger å gå opp på galleriet for å bruke anlegget.',
-         bilder=[], artikler=[('/blogg/tidsforsinkelse-hoyttalere/', 'Når flere høyttalere gjør talen utydeligere'), ('/blogg/etterklangstid-kirke/', 'Derfor må du forstå rommet før du kjøper lydanlegg')], veiledning=None),
-    dict(slug='bo-kirke', navn='Bø kirke', sted='Bø i Telemark', fylke='Telemark', fellesraad='Midt-Telemark kirkelige fellesråd',
-         kort='Nygotisk langkirke fra 1875 med 440 plasser. Høyttalerne over koråpningen nådde ikke bakover i kirken.',
-         fakta=[('Kirke', 'Nygotisk langkirke fra 1875'), ('Sitteplasser', 'Ca. 440'), ('Rom', 'Langt kirkeskip med bæresøyler og galleri'), ('Oppdragsgiver', 'Midt-Telemark kirkelige fellesråd'), ('Ferdig', '2026')],
-         ingress='Bø kirke er en lang, nygotisk kirke der lyden fra høyttalerne over koråpningen ikke nådde helt bak. Nå har kirken to søylehøyttalere på sideveggene, basshøyttalere til musikk og en enkel berøringsskjerm. Den eksterne mikseren kobles bare til når det er konsert.',
-         utfordring=['To høyttalere hang samlet høyt over koråpningen og skulle dekke hele det lange kirkeskipet. Bakover i kirken var lyden for svak og utydelig, og noen mindre tilleggshøyttalere hjalp ikke nok. Å skru opp ga bare mer lyd foran og mer klang i rommet.',
-                     'En ekstern mikser var fast tilkoblet som en del av den daglige løsningen. Det gjorde anlegget unødvendig komplisert for kirketjenere og andre faste brukere.'],
-         losning=['Kirken har fått to hvite søylehøyttalere, montert på veggfeltene mellom vindu og bæresøyle på hver side. De sprer lyden bredt over benkeradene og er vinklet ned mot tilhørerne, slik at lite lyd går opp i taket. To basshøyttalere gir fylde til sang og musikk.',
-                  'De to eksisterende høyttalerne foran i kirken ble beholdt og brukes nå som nærhøyttalere for de første benkeradene, med egen sone og egen innstilling.',
-                  'Mottakerne for de trådløse mikrofonene er flyttet fra baksiden av kirken og fram til kirketjenerplassen i koret. Det gir kortere avstand til mikrofonene og sikrere mottak. Kirketjenerplassen er ryddet, og løse kabler er fjernet.'],
-         panel='Gudstjenester og kirkelige handlinger gjennomføres nå fra én berøringsskjerm. Den eksterne mikseren kobles bare til ved konserter og større arrangementer, og kobles fra igjen etterpå.',
-         bilder=[], artikler=[('/blogg/hva-koster-lydanlegg-i-kirken/', 'Hva koster nytt lydanlegg i kirken?'), ('/kirkelydpakken/', 'Kirkelydpakken')], veiledning=None),
 ]
 
 RESULTAT = 'Kirken har fått den samme enkle styringsskjermen som alle kirkene vi leverer til. Anlegget skal bare slås på, så virker det. Lydnivåer, klang og tidsjustering er stilt inn og låst, slik at kirketjenere, prester og frivillige ikke trenger å kunne lydteknikk.'
@@ -205,5 +171,5 @@ body = f'''<div class="bred">
 </div>'''
 graph = [{"@type": "CollectionPage", "name": "Kirker vi har levert lydanlegg til", "url": "https://danbolt.no/referanser/", "inLanguage": "nb",
           "hasPart": [{"@type": "Article", "url": f"https://danbolt.no/referanser/{k['slug']}/", "name": f"Nytt lydanlegg i {k['navn']}"} for k in KIRKER]}]
-side('/referanser/', 'Referanser: lydanlegg i kirker', 'Se hvordan Stange, Ottestad, Tangen, Vallset og Bø kirke fikk tydelig tale og enkel betjening med nytt lydanlegg.', 'Referanser', graph, body, og_type='website')
+side('/referanser/', 'Referanser: lydanlegg i kirker', 'Se hvordan Stange kirke og Ottestad kirke fikk tydelig tale og enkel betjening med nytt lydanlegg.', 'Referanser', graph, body, og_type='website')
 print('ok')
