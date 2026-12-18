@@ -73,6 +73,9 @@ def side(path, title, desc, h1_crumb, graph_extra, body, og_image='https://danbo
 
 
 def bilde(navn, alt, tekst, staaende=False):
+    if isinstance(navn, dict):
+        return (f'<figure><img src="{navn['src']}" width="{navn['w']}" height="{navn['h']}" loading="lazy" decoding="async" alt="{html.escape(alt)}">'
+                + (f'<figcaption>{tekst}</figcaption>' if tekst else '') + '</figure>')
     w, h = (933, 1400) if staaende else (1400, 933)
     sw = '(min-width: 800px) 760px, 92vw' if not staaende else '(min-width: 800px) 372px, 46vw'
     return (f'<figure><img src="/bilder/referanser/{navn}-1400.jpg" srcset="/bilder/referanser/{navn}-760.jpg 760w, /bilder/referanser/{navn}-1400.jpg 1400w" '
@@ -111,6 +114,29 @@ KIRKER = [
                  ('ottestad-kirke-panel', 'Berøringsskjerm på et lite skap i Ottestad kirke', 'Berøringsskjermen står på skapet med teknikken. Den er alt kirketjeneren trenger å forholde seg til.', True)],
          artikler=[('/blogg/tidsforsinkelse-hoyttalere/', 'Når flere høyttalere gjør talen utydeligere'), ('/teleslynge-i-kirken/', 'Teleslynge i kirken')],
          veiledning='https://kirker.danbolt.no/ottestad-kirke/'),
+    dict(slug='vang-kirke', navn='Vang kirke', sted='Hamar', fylke='Innlandet', fellesraad='Hamar kirkelige fellesråd',
+         kort='Akustisk krevende kirke med tre sekunders etterklang og gallerier på tre sider. Danbolt var rådgiver og prosjektleder.',
+         fakta=[('Kirke', 'Vang kirke i Hamar, med gallerier langs sideveggene og orgelgalleri på endeveggen'), ('Etterklangstid', 'Ca. 3 sekunder i mellomtoneområdet, målt etter installasjonen'), ('Oppdragsgiver', 'Hamar kirkelige fellesråd'), ('Danbolts rolle', 'Rådgiver og prosjektleder: akustikkmålinger, behovsanalyse, systemdesign, anbudsgrunnlag og oppfølging'), ('Ferdig', 'Oktober 2026')],
+         ingress='Vang kirke i Hamar er et av de akustisk mest krevende kirkerommene vi har jobbet med. Her var Danbolt rådgiver og prosjektleder, fra de første målingene til ferdig innregulert anlegg. Kirken har nå et anlegg som gir tydelig tale i hele rommet og som også holder til konserter.',
+         utfordring=['Etterklangen i Vang kirke er rundt tre sekunder i mellomtoneområdet, med en topp rundt 1 000 Hz, nettopp der mye av taleforståelsen ligger. Etterklangen er dessuten svært ujevn over frekvens. Slike rom straffer høyttalere som sender lyd ukontrollert ut i rommet.',
+                     'Kirken har gallerier langs begge sideveggene og et orgelgalleri på endeveggen. Plassene under galleriene får lite direkte lyd fra høyttalere foran. Fellesrådet ønsket i tillegg et anlegg som kunne brukes til konserter og musikk, ikke bare tale.'],
+         losning=['Arbeidet startet med akustikkmålinger og en gjennomgang av hva kirken faktisk brukes til. På det grunnlaget laget Danbolt systemdesign og anbudsgrunnlag, vurderte leverandørene og fulgte installasjonen fram til sluttmåling.',
+                  'Hovedhøyttalerne er slanke søylehøyttalere som styrer lyden mot benkene og lite mot tak og vegger. Simuleringer i forkant viste at vanlige høyttalere ville gitt svært ujevn taletydelighet i dette rommet. To søylehøyttalere til dekker galleriene og orgelplassen, og seks små høyttalere fyller inn under galleriene. Hver sone er tidsjustert mot hovedhøyttalerne, og det er kontrollert med målinger.',
+                  'Danbolt argumenterte i spesifikasjonen for basshøyttalere, slik at kirken også kan brukes til konserter. Mikrofonene går bevisst ikke til basshøyttalerne. Da får ikke talen med seg bassenergi som setter rommet i sving, mens musikken får fylde.',
+                  'Etter installasjonen ble anlegget målt og finjustert. En tendens til ringing og tilbakekobling fra talerstolmikrofonen ble fjernet med et smalt filter, og en resonans i rommet rundt 80 Hz ble dempet. Målingene viser at anlegget ikke tilfører rommet ekstra klang.'],
+         panel='Anlegget styres fra en berøringsskjerm med to faste oppsett: gudstjeneste og ekstern mikser. Skjermen har egne skyvekontroller for prestene, lesepulten, organisten, flere trådløse mikrofoner, kirkeklokkene og ekstern mikser, og en knapp som slår av all lyd. Teleslynge, Auracast og strømming har egne utganger og påvirkes ikke av hovedvolumet.',
+         resultat='Målingene etter installasjonen bekrefter at anlegget er innregulert for best mulig taletydelighet i et svært krevende rom, samtidig som basshøyttalerne gir grunnlag for konserter av god kvalitet. For kirkens faste brukere skal anlegget bare slås på, så virker det.',
+         bilder=[], artikler=[('/blogg/radgiver-eller-leverandor/', 'Rådgiver eller leverandør? Dette bør kirken avklare først'), ('/blogg/tidsforsinkelse-hoyttalere/', 'Når flere høyttalere gjør talen utydeligere')], veiledning=None),
+    dict(slug='romedal-kirke', navn='Romedal kirke', sted='Romedal', fylke='Innlandet', fellesraad='Stange kirkelige fellesråd',
+         kort='Eksisterende høyttalere og forsterkere fikk nytt liv med ny lydprosessor og en enkel berøringsskjerm.',
+         fakta=[('Kirke', 'Romedal kirke i Stange kommune'), ('Oppdragsgiver', 'Stange kirkelige fellesråd'), ('Ferdig', 'Oktober 2026')],
+         ingress='I Romedal kirke var ikke høyttalerne problemet, men hvordan anlegget ble styrt og brukt. Ved å beholde høyttalerne og forsterkerne og gi anlegget en ny lydprosessor og en enkel berøringsskjerm, fikk kirken et moderne anlegg uten å bytte alt.',
+         utfordring=['Høyttalerne og forsterkerne i Romedal kirke var fortsatt gode nok til å brukes videre. Det som manglet, var en moderne styring som tilpasser lyden til rommet, og en betjening som alle kan bruke uten å kunne lydteknikk.'],
+         losning=['Kirken har fått en ny lydprosessor som styrer høyttalerne i tre soner og en egen basssone. Hver sone er innstilt for sitt område av kirken. De eksisterende forsterkerne er programmert på nytt og jobber nå sammen med den nye prosessoren.',
+                  'Teleslyngen har fått eget signal, og det er egne utganger til strømming og medhør. Gjenbruken holdt kostnaden nede, uten at det gikk ut over hvordan anlegget virker i bruk.'],
+         panel='Romedal har fått samme type berøringsskjerm som de andre kirkene i fellesrådet. Den har egne skyvekontroller for hodebøylemikrofonene, håndmikrofonene, lesepulten og ekstra mikrofoner, og et hovedvolum. Samme skjerm er vist som eksempel på forsiden av danbolt.no.',
+         bilder=[({'src': '/bilder/romedal-betjeningspanel-1634.webp', 'w': 1634, 'h': 918}, 'Betjeningspanelet i Romedal kirke med skyvekontroller for mikrofoner og hovedvolum', 'Berøringsskjermen i Romedal kirke. Hver mikrofon har sin egen skyvekontroll.', False)],
+         artikler=[('/kirkelydpakken/', 'Kirkelydpakken'), ('/blogg/hva-koster-lydanlegg-i-kirken/', 'Hva koster nytt lydanlegg i kirken?')], veiledning=None)
 ]
 
 RESULTAT = 'Kirken har fått den samme enkle styringsskjermen som alle kirkene vi leverer til. Anlegget skal bare slås på, så virker det. Lydnivåer, klang og tidsjustering er stilt inn og låst, slik at kirketjenere, prester og frivillige ikke trenger å kunne lydteknikk.'
@@ -132,7 +158,7 @@ for k in KIRKER:
 <p class="sti"><a href="/">Danbolt</a> / <a href="/referanser/">Referanser</a></p>
 <h1>Nytt lydanlegg i {k['navn']}</h1>
 <p class="ingress">{k['ingress']}</p>
-<p class="meta">{k['sted']}, {k['fylke']} · Ferdig 2026</p>
+<p class="meta">{k['sted']}, {k['fylke']} · Ferdig {dict(k['fakta']).get('Ferdig', '2026').lower()}</p>
 {hoved}
 <h2>Om kirken</h2>
 <ul>
@@ -146,14 +172,14 @@ for k in KIRKER:
 <h2>Enkel betjening</h2>
 <p>{k['panel']}</p>
 <h2>Resultatet</h2>
-<p>{RESULTAT}</p>
+<p>{k.get('resultat', RESULTAT)}</p>
 {veil}
 <p><strong>Referanse:</strong> {k['fellesraad']} kan kontaktes om erfaringene med anlegget i {k['navn']}.</p>
 <div class="boks"><h2>Har dere en kirke med lignende utfordringer?</h2><p>Jeg kommer gjerne på befaring og forteller hva som skal til hos dere. Ta kontakt for pris.</p><p><a class="knapp" href="/#kontakt">Ta en uforpliktende prat</a></p></div>
 <h2>Les mer</h2>
 <ul><li><a href="/referanser/">Flere kirker vi har levert lydanlegg til</a></li>{les}</ul>
 </article>'''
-    img = f"https://danbolt.no/bilder/referanser/{b[0][0]}-1400.jpg" if b else 'https://danbolt.no/og-danbolt.jpg'
+    img = ("https://danbolt.no" + b[0][0]["src"] if isinstance(b[0][0], dict) else f"https://danbolt.no/bilder/referanser/{b[0][0]}-1400.jpg") if b else 'https://danbolt.no/og-danbolt.jpg'
     graph = [{"@type": "Article", "headline": title, "description": desc, "image": img, "datePublished": DATO, "dateModified": DATO, "inLanguage": "nb",
               "mainEntityOfPage": "https://danbolt.no" + path, "author": {"@id": "https://danbolt.no/#thorbjorn"}, "publisher": {"@id": "https://danbolt.no/#virksomhet"},
               "about": {"@type": "Church", "name": k['navn'], "address": {"@type": "PostalAddress", "addressLocality": k['sted'], "addressRegion": k['fylke'], "addressCountry": "NO"}}}]
@@ -174,5 +200,5 @@ body = f'''<div class="bred">
 </div>'''
 graph = [{"@type": "CollectionPage", "name": "Kirker vi har levert lydanlegg til", "url": "https://danbolt.no/referanser/", "inLanguage": "nb",
           "hasPart": [{"@type": "Article", "url": f"https://danbolt.no/referanser/{k['slug']}/", "name": f"Nytt lydanlegg i {k['navn']}"} for k in KIRKER]}]
-side('/referanser/', 'Referanser: lydanlegg i kirker', 'Se hvordan Stange kirke og Ottestad kirke fikk tydelig tale og enkel betjening med nytt lydanlegg.', 'Referanser', graph, body, og_type='website')
+side('/referanser/', 'Referanser: lydanlegg i kirker', 'Se hvordan Stange, Ottestad, Vang og Romedal kirke fikk tydelig tale og enkel betjening med nytt lydanlegg.', 'Referanser', graph, body, og_type='website')
 print('ok')
