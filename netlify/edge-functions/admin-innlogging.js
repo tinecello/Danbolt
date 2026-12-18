@@ -29,6 +29,12 @@ export default async (req, context) => {
     });
   }
   const hode = req.headers.get('authorization') || '';
+  let diag = 'Ingen innlogging mottatt.';
+  if (hode.startsWith('Basic ')) {
+    const t = dekod(hode.slice(6)), s = t.indexOf(':');
+    const u = s > 0 ? t.slice(0, s).trim() : '', p = s > 0 ? t.slice(s + 1) : '';
+    diag = `Brukernavn stemmer: ${likt(u, bruker) ? 'ja' : 'nei'}. Passord har riktig lengde: ${p.length === passord.length ? 'ja' : 'nei'}. Passord har tegn utenom a-z og tall: ${/[^A-Za-z0-9]/.test(p) ? 'ja' : 'nei'}.`;
+  }
   if (hode.startsWith('Basic ')) {
     const tekst = dekod(hode.slice(6));
     const skille = tekst.indexOf(':');
@@ -40,7 +46,7 @@ export default async (req, context) => {
       return ut;
     }
   }
-  return new Response('Innlogging kreves.', {
+  return new Response('Innlogging kreves.\n\n' + diag, {
     status: 401,
     headers: {
       'WWW-Authenticate': 'Basic realm="Danbolt admin", charset="UTF-8"',
