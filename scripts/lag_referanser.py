@@ -112,7 +112,7 @@ KIRKER = [
                   'En lydprosessor er innregulert for akkurat dette rommet. Teknikken er flyttet fra galleriet til en hylle under trappen, der den er lett å komme til. Kablingen er ny, og lesepulten har fått ny mikrofon.',
                   'Teleslyngen får et eget, rent signal, og det er egen utgang til strømming og forberedt for Auracast. Ved konserter kan en ekstern mikser kobles til.'],
          bilder=[('stange-kirke-panel', 'Berøringsskjerm for lydanlegget på veggen i Stange kirke', 'Berøringsskjermen henger på veggen ved inngangen.', False),
-                 ('stange-kirke-hoyttaler', 'Hvit søylehøyttaler mellom salmetavla og altertavla i Stange kirke', 'Søylehøyttaleren står mellom salmetavla og altertavla og sender lyden ut over benkene.', True),
+                 ('stange-kirke-salmetavle', 'Hvit søylehøyttaler mellom salmetavla og altertavla i Stange kirke', 'Søylehøyttaleren står mellom salmetavla og altertavla og sender lyden ut over benkene.', True),
                  ('stange-kirke-lesepult', 'Lesepult med ny mikrofon i Stange kirke', 'Lesepulten har fått ny mikrofon, koblet til et fast og tydelig merket uttak i veggen.', True)],
          skjerm_i_kirken=True,
          artikler=[('/blogg/etterklang-og-taletydelighet/', 'Hva er god akustikk i en kirke?'), ('/blogg/hva-koster-lydanlegg-i-kirken/', 'Hva koster nytt lydanlegg i kirken?')],
