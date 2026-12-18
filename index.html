@@ -416,7 +416,7 @@ footer{background:#dedfdb}#kontakt{max-width:1440px!important;padding:90px 4vw 7
       <svg class="connections" aria-hidden="true"><defs><marker id="story-audio-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L7 4 L1 7" style="stroke:#25211f;fill:none;stroke-width:1.5"></path></marker><marker id="story-control-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L7 4 L1 7" style="stroke:#61554c;fill:none;stroke-width:1.5"></path></marker></defs><path class="control-path"></path><path class="audio-a"></path><path class="audio-b"></path><path class="audio-c"></path><circle class="control-dot" r="4" opacity="0"></circle><circle class="audio-dot" r="4" opacity="0"></circle></svg>
       <div class="panel-group">
         <div class="panel-label">Betjeningspanel</div>
-        <div class="panel-screen" role="img" aria-label="Betjeningspanel med faktisk skjermbilde. Bevegelsen viser styring og lyd langs forbindelsene."><canvas class="actual-panel" width="1634" height="918">Betjeningspanel med volumfeidere og knapper.</canvas></div>
+        <div class="panel-screen" role="img" aria-label="Betjeningspanel med faktisk skjermbilde. Bevegelsen viser styring og lyd langs forbindelsene."><canvas class="actual-panel" width="1026" height="576">Betjeningspanel med volumfeidere og knapper.</canvas></div>
       </div>
       <div class="control-label">Styring</div>
       <div class="system-node microphones"><i data-lucide="mic" aria-hidden="true"></i><span>Mikrofoner</span></div>
@@ -470,10 +470,10 @@ footer{background:#dedfdb}#kontakt{max-width:1440px!important;padding:90px 4vw 7
           <span style="font-size:13px;letter-spacing:.14em;color:#61554c;font-weight:600">STEG 04</span>
           <span style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.05">Enkelt betjeningspanel</span>
           <span style="font-size:16px;line-height:1.6;color:#56534f;text-wrap:pretty">Faste programmer for gudstjeneste og konsert. Ett trykk, så er lyden klar.</span>
-          <figure id="romedal-panel-demo" class="panel-demo" aria-label="Demonstrasjon av en liten volumjustering på Romedal kirkes betjeningspanel">
-      <div class="demo-label"><span>ROMEDAL KIRKE</span><span>Demonstrasjon</span></div>
-      <img class="panel-original" src="/bilder/romedal-betjeningspanel-1634.webp" decoding="async" alt="Betjeningspanelet i Romedal kirke med volumfeidere for mikrofoner og mastervolum" width="1634" height="918">
-      <canvas hidden width="1634" height="918" role="img" aria-label="Det faktiske panelet, med volumkanaler TL 1, TL 2, Lesepult, Mik 1 til 5 og Master. I demonstrasjonen løftes kun TL 1-feideren litt.">Betjeningspanelet i Romedal kirke. En liten justering av volumfeideren TL 1.</canvas>
+          <figure id="romedal-panel-demo" class="panel-demo" aria-label="Demonstrasjon av en liten volumjustering på Stange kirkes betjeningspanel">
+      <div class="demo-label"><span>STANGE KIRKE</span><span>Demonstrasjon</span></div>
+      <img class="panel-original" src="/bilder/stange-betjeningspanel-1026.jpg" decoding="async" alt="Betjeningspanelet i Stange kirke med kirkenavnet øverst, volumfeidere for mikrofoner, kirkeklokker, ekstern mikser og master, og knapper for medhør og sangermonitor" width="1026" height="576">
+      <canvas hidden width="1026" height="576" role="img" aria-label="Det faktiske panelet i Stange kirke, med volumkanaler TL 1, TL 2, Lesepult, Mik 1, Mik 2, Kirkeklokker, Ekstern mikser og Master. I demonstrasjonen løftes kun TL 1-feideren litt.">Betjeningspanelet i Stange kirke. En liten justering av volumfeideren TL 1.</canvas>
       <figcaption>
         <span class="demo-caption" aria-live="polite">Litt mer lyd? Juster én feider.</span>
         <button type="button" class="demo-play" hidden disabled>Se demonstrasjon</button>
@@ -577,19 +577,19 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
   function smooth(t){return t*t*(3-2*t);}
   function paint(time){
     if(!ready)return;
-    ctx.drawImage(picture,0,0,1634,918);
+    ctx.drawImage(picture,0,0,1026,576);
     const progress=smooth(Math.max(0,Math.min(1,(time-1400)/2200)));
-    const dy=-44*progress;
+    const dy=-28*progress;
     if(progress>0){
       // Restore the empty track behind the original handle, using the same screenshot.
-      ctx.drawImage(picture,115,420,105,100,115,329,105,62);
-      ctx.drawImage(picture,124,329,89,62,124,329+dy,89,62);
+      ctx.drawImage(picture,61,300,63,36,61,208,63,36);
+      ctx.drawImage(picture,63,209,59,35,63,209+dy,59,35);
     }
     if(!reduced.matches&&time>450&&time<4400){
       const alpha=Math.min(1,(time-450)/500,(4400-time)/600);
       ctx.save();ctx.globalAlpha=Math.max(0,alpha)*.9;
-      ctx.strokeStyle='#f4f5f3';ctx.lineWidth=4;ctx.beginPath();ctx.arc(168.5,360+dy,43,0,Math.PI*2);ctx.stroke();
-      ctx.fillStyle='#f4f5f3';ctx.beginPath();ctx.arc(168.5,360+dy,7,0,Math.PI*2);ctx.fill();ctx.restore();
+      ctx.strokeStyle='#f4f5f3';ctx.lineWidth=3;ctx.beginPath();ctx.arc(92,226+dy,27,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle='#f4f5f3';ctx.beginPath();ctx.arc(92,226+dy,5,0,Math.PI*2);ctx.fill();ctx.restore();
     }
   }
   function label(){button.textContent=running?'Pause':finished?'Se igjen':elapsed>0?'Fortsett':'Se demonstrasjon';}
@@ -629,7 +629,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
 const root=document.getElementById('kirkelydpakken-systemoversikt'),drawing=root.querySelector('.system-drawing'),svg=drawing.querySelector('.connections');
 const panel=root.querySelector('.panel-screen'),panelGroup=root.querySelector('.panel-group'),proc=root.querySelector('.processor'),micro=root.querySelector('.microphones'),amp=root.querySelector('.amplifier'),speaker=root.querySelector('.speakers'),box=root.querySelector('.package-frame');
 const control=svg.querySelector('.control-path'),audio=['.audio-a','.audio-b','.audio-c'].map(s=>svg.querySelector(s)),controlDot=svg.querySelector('.control-dot'),audioDot=svg.querySelector('.audio-dot'),button=root.querySelector('.motion-toggle');
-const image=new Image(),canvas=root.querySelector('.actual-panel');image.onload=()=>canvas.getContext('2d').drawImage(image,0,0,1634,918);image.src=document.querySelector('#romedal-panel-demo .panel-original').src;
+const image=new Image(),canvas=root.querySelector('.actual-panel');image.onload=()=>canvas.getContext('2d').drawImage(image,0,0,1026,576);image.src=document.querySelector('#romedal-panel-demo .panel-original').src;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let running=false,elapsed=0,last=0,frame=0,inView=false,userPaused=false;
 function rect(el){const r=el.getBoundingClientRect(),b=drawing.getBoundingClientRect();return{x:r.x-b.x,y:r.y-b.y,w:r.width,h:r.height};}
 function draw(){const p=rect(panel),g=rect(panelGroup),c=rect(proc),m=rect(micro),a=rect(amp),s=rect(speaker),mobile=matchMedia('(max-width:600px)').matches;
