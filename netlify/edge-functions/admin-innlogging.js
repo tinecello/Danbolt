@@ -20,8 +20,8 @@ function dekod(b64) {
 }
 
 export default async (req, context) => {
-  const bruker = Netlify.env.get('ADMIN_USER');
-  const passord = Netlify.env.get('ADMIN_PASSWORD');
+  const bruker = (Netlify.env.get('ADMIN_USER') || '').trim();
+  const passord = (Netlify.env.get('ADMIN_PASSWORD') || '').trim();
   if (!bruker || !passord) {
     return new Response('Admin-siden er ikke satt opp ennå.', {
       status: 503,
@@ -32,7 +32,7 @@ export default async (req, context) => {
   if (hode.startsWith('Basic ')) {
     const tekst = dekod(hode.slice(6));
     const skille = tekst.indexOf(':');
-    if (skille > 0 && likt(tekst.slice(0, skille), bruker) && likt(tekst.slice(skille + 1), passord)) {
+    if (skille > 0 && likt(tekst.slice(0, skille).trim(), bruker) && likt(tekst.slice(skille + 1), passord)) {
       const svar = await context.next();
       const ut = new Response(svar.body, svar);
       ut.headers.set('X-Robots-Tag', 'noindex, nofollow');
