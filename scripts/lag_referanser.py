@@ -148,6 +148,7 @@ for k in KIRKER:
 <h2>Resultatet</h2>
 <p>{RESULTAT}</p>
 {veil}
+<p><strong>Referanse:</strong> {k['fellesraad']} kan kontaktes om erfaringene med anlegget i {k['navn']}.</p>
 <div class="boks"><h2>Har dere en kirke med lignende utfordringer?</h2><p>Jeg kommer gjerne på befaring og forteller hva som skal til hos dere. Ta kontakt for pris.</p><p><a class="knapp" href="/#kontakt">Ta en uforpliktende prat</a></p></div>
 <h2>Les mer</h2>
 <ul><li><a href="/referanser/">Flere kirker vi har levert lydanlegg til</a></li>{les}</ul>
@@ -167,6 +168,8 @@ body = f'''<div class="bred">
 <ul class="kort">
 {items}
 </ul>
+<h2>Snakk med kirkene selv</h2>
+<p>Stange kirkelige fellesråd og Hamar kirkelige fellesråd kan kontaktes om erfaringene med lydanleggene i sine kirker.</p>
 <div class="boks"><h2>Vil dere vite hva som passer i deres kirke?</h2><p>Jeg er uavhengig av produsenter og kan være rådgiver, lage kravspesifikasjon eller levere et komplett anlegg. Ta kontakt for pris.</p><p><a class="knapp" href="/#kontakt">Ta en uforpliktende prat</a></p></div>
 </div>'''
 graph = [{"@type": "CollectionPage", "name": "Kirker vi har levert lydanlegg til", "url": "https://danbolt.no/referanser/", "inLanguage": "nb",
