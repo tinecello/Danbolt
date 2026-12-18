@@ -12,6 +12,8 @@ Admin-siden viser SEO-tall fra Google Analytics og Google Search Console, en tek
 
 ## 1. Brukernavn og passord (Netlify)
 
+Innloggingen er et vanlig skjema på /admin/logg-inn. Etter innlogging husker nettleseren deg i 30 dager. Bytter dere passord i Netlify, blir alle logget ut ved neste publisering.
+
 1. Gå til Netlify → prosjektet **danbolt** → **Project configuration** → **Environment variables**.
 2. Legg til `ADMIN_USER` med brukernavnet dere vil bruke.
 3. Legg til `ADMIN_PASSWORD` med et langt passord. Huk av for **Contains secret values**.

@@ -55,3 +55,4 @@ select,input{font:14px Manrope,sans-serif;border:1px solid var(--linje);border-r
 .om{color:var(--dempet);font-size:14px}
 .om summary{cursor:pointer}
 @media (max-width:600px){h1{font-size:32px}.kort{padding:16px}}
+.loggut{margin-left:auto;color:var(--lys);font-size:14px}

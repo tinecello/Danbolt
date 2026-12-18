@@ -12,6 +12,7 @@
 
   async function hentJson(url, valg) {
     const svar = await fetch(url, Object.assign({cache: 'no-store'}, valg));
+    if (svar.status === 401) { location.href = '/admin/logg-inn'; throw new Error('Ikke logget inn'); }
     const data = await svar.json().catch(() => ({}));
     if (!svar.ok) throw new Error(data.feil || `Feil ${svar.status}`);
     return data;
