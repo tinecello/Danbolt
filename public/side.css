@@ -74,3 +74,5 @@ main{padding:44px 22px 72px}
 .bunn{padding:44px 22px}
 .boks{padding:26px 22px}
 }
+.bildepar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0}
+.bildepar figure{margin:0}
