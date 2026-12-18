@@ -83,10 +83,6 @@ def bilde(navn, alt, tekst, staaende=False):
             + (f'<figcaption>{tekst}</figcaption>' if tekst else '') + '</figure>')
 
 
-PANEL_SKJERM = ({'src': '/bilder/romedal-betjeningspanel-1634.webp', 'w': 1634, 'h': 918},
-                'Skjermbildet i Kirkelydpakken med en skyvekontroll for hver mikrofon og hovedvolum',
-                'Slik ser skjermen ut. Hver mikrofon har sin egen skyvekontroll, og alt annet er stilt inn på forhånd.', False)
-
 KIRKELYDPAKKEN = ('<p>Kirken har fått Kirkelydpakken, den samme betjeningen som i alle kirkene vi leverer til. '
                   'På berøringsskjermen har hver mikrofon sin egen skyvekontroll, og én knapp slår på hele anlegget. '
                   'Lydnivå, klang og tidsforsinkelse er stilt inn for rommet på forhånd og låst. '
@@ -114,7 +110,7 @@ KIRKER = [
          bilder=[('stange-kirke-panel', 'Berøringsskjerm for lydanlegget på veggen i Stange kirke', 'Berøringsskjermen henger på veggen ved inngangen.', False),
                  ('stange-kirke-salmetavle', 'Hvit søylehøyttaler mellom salmetavla og altertavla i Stange kirke', 'Søylehøyttaleren står mellom salmetavla og altertavla og sender lyden ut over benkene.', True),
                  ('stange-kirke-lesepult', 'Lesepult med ny mikrofon i Stange kirke', 'Lesepulten har fått ny mikrofon, koblet til et fast og tydelig merket uttak i veggen.', True)],
-         skjerm_i_kirken=True,
+         skjermbilde=({'src': '/bilder/referanser/stange-kirke-skjermbilde.jpg', 'w': 1026, 'h': 560}, 'Berøringsskjermen i Stange kirke med kirkenavnet øverst, skyvekontroller for mikrofonene, kirkeklokker, ekstern mikser og hovedvolum, og knapper for medhør og sangermonitor', 'Skjermen i Stange kirke. Kirkenavnet står øverst, hver mikrofon har sin egen skyvekontroll, og medhør og sangermonitor slås av og på med egne knapper.', False),
          artikler=[('/blogg/etterklang-og-taletydelighet/', 'Hva er god akustikk i en kirke?'), ('/blogg/hva-koster-lydanlegg-i-kirken/', 'Hva koster nytt lydanlegg i kirken?')],
          veiledning='https://kirker.danbolt.no/stange-kirke/'),
     dict(slug='ottestad-kirke', navn='Ottestad kirke', sted='Ottestad', fylke='Innlandet', fellesraad='Stange kirkelige fellesråd',
@@ -135,7 +131,7 @@ KIRKER = [
          bilder=[('ottestad-kirke-prekestol', 'Prekestolen i Ottestad kirke med hvit søylehøyttaler på tømmerveggen', 'Søylehøyttaleren på tømmerveggen ved prekestolen. Den er hvit og slank, og nesten borte i rommet.', False),
                  ('ottestad-kirke-hoyttaler', 'Hvit søylehøyttaler ved vinduet i Ottestad kirke', 'Nærbilde av søylehøyttaleren ved salmetavla.', True),
                  ('ottestad-kirke-panel', 'Berøringsskjerm på et lite skap i Ottestad kirke', 'Berøringsskjermen står på skapet med teknikken.', True)],
-         skjerm_i_kirken=True,
+         skjermbilde=({'src': '/bilder/referanser/ottestad-kirke-skjermbilde.jpg', 'w': 1026, 'h': 560}, 'Berøringsskjermen i Ottestad kirke med kirkenavnet øverst, skyvekontroller for mikrofonene, ekstern mikser og hovedvolum, og knapper for medhør og sangermonitor', 'Skjermen i Ottestad kirke. Kirkenavnet står øverst, hver mikrofon har sin egen skyvekontroll, og medhør og sangermonitor slås av og på med egne knapper.', False),
          artikler=[('/blogg/tidsforsinkelse-hoyttalere/', 'Når flere høyttalere gjør talen utydeligere'), ('/teleslynge-i-kirken/', 'Teleslynge i kirken')],
          veiledning='https://kirker.danbolt.no/ottestad-kirke/'),
     dict(slug='vang-kirke', navn='Vang kirke', sted='Hamar', fylke='Innlandet', fellesraad='Hamar kirkelige fellesråd',
@@ -157,7 +153,7 @@ KIRKER = [
          bilder=[('vang-kirke-kirkerom', 'Kirkerommet i Vang kirke sett mot alteret, med gallerier på begge sider', 'Kirkerommet i Vang kirke, sett mot alteret. Galleriene langs sideveggene skjermer plassene under for direkte lyd.', False),
                  ('vang-kirke-hoyttaler', 'Hvit søylehøyttaler ved vinduet og hvit basshøyttaler på gulvet i Vang kirke', 'Søylehøyttaler ved vinduet og basshøyttaler på gulvet. Begge er hvite og glir inn i rommet.', True),
                  ('vang-kirke-panel', 'Berøringsskjermen for lydanlegget i Vang kirke', 'Berøringsskjermen i Vang kirke, med egne skyvekontroller for prestene, lesepulten, organisten og de trådløse mikrofonene.', True)],
-         skjerm_i_kirken=False,
+         skjermbilde=None,
          artikler=[('/blogg/radgiver-eller-leverandor/', 'Rådgiver eller leverandør? Dette bør kirken avklare først'), ('/blogg/tidsforsinkelse-hoyttalere/', 'Når flere høyttalere gjør talen utydeligere')], veiledning=None),
     dict(slug='romedal-kirke', navn='Romedal kirke', sted='Romedal', fylke='Innlandet', fellesraad='Stange kirkelige fellesråd',
          tittel='Anlegget var vanskelig å bruke – nå skal det bare slås på',
@@ -171,7 +167,7 @@ KIRKER = [
          losning=['Kirken har fått ny forsterker og ny lydprosessor. Høyttalerne er delt i tre soner og en egen basssone, og hver sone er stilt inn for sin del av kirken.',
                   'Teleslyngen har fått eget signal, og det er egne utganger til strømming og medhør.'],
          bilder=[('romedal-kirke-kirkerom', 'Kirkerommet i Romedal kirke sett fra koret mot orgelgalleriet', 'Kirkerommet i Romedal kirke, sett fra koret mot orgelgalleriet.', False)],
-         skjerm_i_kirken=False,
+         skjermbilde=None,
          artikler=[('/blogg/hva-koster-lydanlegg-i-kirken/', 'Hva koster nytt lydanlegg i kirken?'), ('/teleslynge-i-kirken/', 'Teleslynge i kirken')], veiledning=None)
 ]
 
@@ -184,7 +180,7 @@ for k in KIRKER:
     b = k['bilder']
     hoved = bilde(*b[0]) if b else ''
     par = ('<div class="bildepar">' + ''.join(bilde(*x) for x in b[1:]) + '</div>') if b[1:] else ''
-    skjerm = bilde(*PANEL_SKJERM) if k['skjerm_i_kirken'] else ''
+    skjerm = bilde(*k['skjermbilde']) if k['skjermbilde'] else ''
     les = ''.join(f'<li><a href="{u}">{t}</a></li>' for u, t in k['artikler'])
     veil = f'<p>Brukerveiledningen for kirken ligger på <a href="{k["veiledning"]}">kirker.danbolt.no</a>.</p>' if k['veiledning'] else ''
     tekst = lambda ps: ''.join(f'<p>{p}</p>' for p in ps)
