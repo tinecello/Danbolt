@@ -4,7 +4,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
 DATO = '2026-12-18'
 
 HEAD_NAV = '''<header class="topp">
-  <a class="logo" href="/"><img src="/brand/danbolt-logo.svg" alt="Danbolt" width="190" height="53">Lydteknikk for kirkerom</a>
+  <a class="logo" href="/"><img src="/brand/danbolt-logo-negativ.svg" alt="Danbolt" width="190" height="40">Lydteknikk for kirkerom</a>
   <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
   <nav id="meny" aria-label="Hovedmeny">
     <a href="/kirkelydpakken/">Kirkelydpakken</a>

@@ -199,7 +199,7 @@
     rader.forEach((r, i) => {
       const b = Math.max(2, (r.verdi / maks) * (W - venstre - 50));
       const rect = document.createElementNS(ns, 'rect');
-      Object.entries({x: venstre, y: i * h + 6, width: b, height: h - 10, rx: 2, fill: r.ki ? 'var(--ki)' : 'var(--graf1)'}).forEach(([k, v]) => rect.setAttribute(k, v));
+      Object.entries({x: venstre, y: i * h + 6, width: b, height: h - 10, rx: 2, fill: r.ki ? 'var(--messing)' : 'var(--graf1)'}).forEach(([k, v]) => rect.setAttribute(k, v));
       const t = document.createElementNS(ns, 'text'); t.setAttribute('x', venstre + b + 6); t.setAttribute('y', i * h + 17); t.textContent = tall(r.verdi);
       svg.append(rect, t);
     });
