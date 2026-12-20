@@ -11,7 +11,7 @@ const { render } = await import(pathToFileURL(resolve(serverDir, 'entry-server.j
 const routes = [
   '/',
   '/blogg',
-  '/blogg/etterklangstid-kirke',
+  '/blogg/kartlegging-for-nytt-lydanlegg-kirke',
   '/blogg/absorpsjon-vs-diffusjon',
   '/blogg/taletydelighet-sti',
   '/blogg/ns8175-etterklangskrav',
