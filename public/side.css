@@ -76,3 +76,8 @@ main{padding:44px 22px 72px}
 }
 .bildepar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0}
 .bildepar figure{margin:0}
+.oppsummert{background:#fff;border-left:3px solid #61554c;padding:26px 30px 24px;margin:0 0 52px;box-shadow:0 18px 40px -30px rgba(37,33,31,.45)}
+.oppsummert .merke{font:600 12px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#84776b;margin:0 0 14px}
+.oppsummert p{font-size:18px;line-height:1.65;margin:0 0 12px}
+.oppsummert p:last-child{margin-bottom:0}
+@media(max-width:760px){.oppsummert{padding:22px 20px 20px}.oppsummert p{font-size:17px}}
