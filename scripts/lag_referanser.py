@@ -93,7 +93,8 @@ KIRKELYDPAKKEN = ('<p>Kirken har fått Kirkelydpakken, den samme betjeningen som
 KIRKER = [
     dict(slug='stange-kirke', navn='Stange kirke', sted='Stange', fylke='Innlandet', fellesraad='Stange kirkelige fellesråd',
          tittel='Talen druknet i etterklangen – nå er den tydelig helt bak',
-         seo='Lydanlegg i Stange kirke: tydelig tale i en middelalderkirke',
+         seo='Lydanlegg i Stange kirke: tydelig tale i steinkirke',
+         beskrivelse='Middelalderkirke i stein med fire sekunders etterklang. Slik fikk Stange kirke tydelig tale på alle plasser og enkel betjening.',
          kort='Middelalderkirke i stein fra rundt 1250, med fire sekunders etterklang. Talen var tydelig bare helt foran.',
          fakta=[('Bygget', 'Rundt 1250. Tak, tårn og inventar er fra tiden etter en brann i 1620, og nordfløyen kom til i 1703'),
                 ('Type', 'Middelalderkirke i stein, langkirke med hvelvet kor'),
@@ -115,7 +116,7 @@ KIRKER = [
          veiledning='https://kirker.danbolt.no/stange-kirke/'),
     dict(slug='ottestad-kirke', navn='Ottestad kirke', sted='Ottestad', fylke='Innlandet', fellesraad='Stange kirkelige fellesråd',
          tittel='Korsarmene fikk for lite lyd – nå når talen hele kirken',
-         seo='Lydanlegg i Ottestad kirke: tydelig tale i en korskirke i tømmer',
+         seo='Lydanlegg i Ottestad kirke: tale som når hele kirken',
          kort='Laftet korskirke fra 1731 med 350 plasser. Lyden måtte nå både hovedskipet og begge korsarmene.',
          fakta=[('Bygget', '1731'), ('Type', 'Laftet korskirke i tømmer'),
                 ('Størrelse', 'Ca. 17 m fra inngangen til koret, ca. 20 m mellom ytterveggene i korsarmene, takhøyde ca. 5,3 m'),
@@ -136,7 +137,8 @@ KIRKER = [
          veiledning='https://kirker.danbolt.no/ottestad-kirke/'),
     dict(slug='vang-kirke', navn='Vang kirke', sted='Hamar', fylke='Innlandet', fellesraad='Hamar kirkelige fellesråd',
          tittel='Etterklang og gallerier gjorde talen utydelig – nå høres den i hele rommet',
-         seo='Lydanlegg i Vang kirke i Hamar: tydelig tale og konsertlyd',
+         seo='Lydanlegg i Vang kirke i Hamar: tale og konsertlyd',
+         beskrivelse='Steinkirke fra 1810 med 1000 plasser og tre sekunders etterklang. Slik fikk Vang kirke tydelig tale i hele rommet og lyd til konserter.',
          kort='Steinkirke fra 1810 med 1000 plasser, gallerier og tre sekunders etterklang. Danbolt var rådgiver og prosjektleder.',
          fakta=[('Bygget', '1810, etter at den gamle kirken brant i 1804. Utvidet i 1877 og restaurert i 1954'),
                 ('Type', 'Åttekantet steinkirke i empirestil, tegnet av Abraham Pihl. Gallerier langs sideveggene og orgelgalleri på endeveggen. Kalles ofte «Hedmarkskatedralen»'),
@@ -157,7 +159,7 @@ KIRKER = [
          artikler=[('/blogg/radgiver-eller-leverandor/', 'Rådgiver eller leverandør? Dette bør kirken avklare først'), ('/blogg/tidsforsinkelse-hoyttalere/', 'Når flere høyttalere gjør talen utydeligere')], veiledning=None),
     dict(slug='romedal-kirke', navn='Romedal kirke', sted='Romedal', fylke='Innlandet', fellesraad='Stange kirkelige fellesråd',
          tittel='Anlegget var vanskelig å bruke – nå skal det bare slås på',
-         seo='Lydanlegg i Romedal kirke: ny forsterker og enkel betjening',
+         seo='Lydanlegg i Romedal kirke: enkel betjening',
          kort='Nygotisk steinkirke fra 1887 med 440 plasser. Ny forsterker, ny lydprosessor og Kirkelydpakken.',
          fakta=[('Bygget', '1887, restaurert 1960–65'), ('Type', 'Nygotisk langkirke i stein, tegnet av Günther Schüssler'),
                 ('Sitteplasser', 'Ca. 440'), ('Inventar', 'Prekestol og altertavle av Johannes Skraastad fra 1675')],
@@ -175,12 +177,13 @@ for k in KIRKER:
     path = f"/referanser/{k['slug']}/"
     h1 = f"{k['navn']}: {k['tittel']}"
     title = k['seo']
-    desc = f"{k['kort']} Slik fikk {k['navn']} tydelig tale og enkel betjening."
+    desc = k.get('beskrivelse') or f"{k['kort']} Slik fikk {k['navn']} tydelig tale og enkel betjening."
     li = lambda xs: '\n'.join(f'<li><strong>{a}:</strong> {b}</li>' for a, b in xs)
     b = k['bilder']
     hoved = bilde(*b[0]) if b else ''
     par = ('<div class="bildepar">' + ''.join(bilde(*x) for x in b[1:]) + '</div>') if b[1:] else ''
     skjerm = bilde(*k['skjermbilde']) if k['skjermbilde'] else ''
+    andre = ''.join(f'<li><a href="/referanser/{a['slug']}/">{a['navn']}: {a['tittel'][0].lower() + a['tittel'][1:]}</a></li>' for a in KIRKER if a is not k)
     les = ''.join(f'<li><a href="{u}">{t}</a></li>' for u, t in k['artikler'])
     veil = f'<p>Brukerveiledningen for kirken ligger på <a href="{k["veiledning"]}">kirker.danbolt.no</a>.</p>' if k['veiledning'] else ''
     tekst = lambda ps: ''.join(f'<p>{p}</p>' for p in ps)
@@ -209,8 +212,10 @@ for k in KIRKER:
 </ul>
 <p><strong>Referanse:</strong> {k['fellesraad']} kan kontaktes om erfaringene med anlegget i {k['navn']}.</p>
 <div class="boks"><h2>Har dere en kirke med lignende utfordringer?</h2><p>Jeg kommer gjerne på befaring og forteller hva som skal til hos dere. Ta kontakt for pris.</p><p><a class="knapp" href="/#kontakt">Ta en uforpliktende prat</a></p></div>
+<h2>Andre kirker</h2>
+<ul>{andre}</ul>
 <h2>Les mer</h2>
-<ul><li><a href="/referanser/">Flere kirker vi har levert lydanlegg til</a></li><li><a href="/kirkelydpakken/">Kirkelydpakken</a></li>{les}</ul>
+<ul><li><a href="/referanser/">Alle kirker vi har levert lydanlegg til</a></li><li><a href="/kirkelydpakken/">Kirkelydpakken</a></li>{les}</ul>
 </article>"""
     img = f"https://danbolt.no/bilder/referanser/{b[0][0]}-1400.jpg" if b else 'https://danbolt.no/og-danbolt.jpg'
     graph = [{"@type": "Article", "headline": h1, "description": desc, "image": img, "datePublished": DATO, "dateModified": DATO, "inLanguage": "nb",
@@ -227,6 +232,16 @@ body = f'''<div class="bred">
 <ul class="kort">
 {items}
 </ul>
+<h2>Dette har kirkene til felles</h2>
+<p>Kirkene er svært ulike. Stange er en middelalderkirke i stein med fire sekunders etterklang, Ottestad en laftet korskirke i tømmer, Vang en åttekantet steinkirke med gallerier og plass til tusen, og Romedal en nygotisk langkirke. Framgangsmåten er likevel den samme.</p>
+<ul>
+<li><strong>Rommet først.</strong> Etterklang, form og hvor folk sitter avgjør hvilke høyttalere som passer og hvor de skal stå. Et kraftigere anlegg gjør sjelden talen tydeligere.</li>
+<li><strong>Lyden skal til benkene, ikke til taket.</strong> I de fleste kirkene står slanke søylehøyttalere som sprer lyden bredt ut over benkene, men smalt i høyden. Da treffer minst mulig tak og vegger og kommer tilbake som klang.</li>
+<li><strong>Innregulert for rommet.</strong> En lydprosessor stilles inn for akkurat denne kirken og låses. Anlegget låter likt hver gang, uansett hvem som slår det på.</li>
+<li><strong>Teleslyngen får eget signal,</strong> og det er egne utganger til strømming. Se <a href="/teleslynge-i-kirken/">Teleslynge i kirken</a>.</li>
+<li><strong>Varsomt i verneverdige kirker.</strong> Tre av kirkene er fredet eller listeført. Høyttalere og kabler plasseres skånsomt, og Riksantikvaren høres der det kreves.</li>
+</ul>
+<p>Vil dere vite mer om hvordan et prosjekt gjennomføres, kan dere lese <a href="/nytt-lydanlegg-i-kirken/">Nytt lydanlegg i kirken: slik går dere fram</a>.</p>
 <h2>Snakk med kirkene selv</h2>
 <p>Stange kirkelige fellesråd og Hamar kirkelige fellesråd kan kontaktes om erfaringene med lydanleggene i sine kirker.</p>
 <div class="boks"><h2>Vil dere vite hva som passer i deres kirke?</h2><p>Jeg er uavhengig av produsenter og kan være rådgiver, lage kravspesifikasjon eller levere et komplett anlegg. Ta kontakt for pris.</p><p><a class="knapp" href="/#kontakt">Ta en uforpliktende prat</a></p></div>
