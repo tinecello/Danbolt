@@ -20,21 +20,35 @@ Innloggingen er et vanlig skjema på /admin/logg-inn. Etter innlogging husker ne
 
 Uten disse to svarer admin-siden «ikke satt opp ennå», og ingen kommer inn.
 
-## 2. Google-tjenestekonto (ferske tall)
+## 2. Google-innlogging (ferske tall)
 
-Siden bruker en egen Google-konto for programmer (tjenestekonto) som bare kan lese.
+Admin-siden leser tallene med Tines Google-konto, og bare med lesetilgang. Den kan ikke endre noe i Analytics eller Search Console. (Vi prøvde først en tjenestekonto, men både Analytics og Search Console avviste den med «email not found».)
 
-1. Gå til console.cloud.google.com og lag et nytt prosjekt, for eksempel «danbolt-admin».
-2. Under **APIs & Services → Library**, slå på:
+### Én gang i Google Cloud (prosjektet «danbolt-admin»)
+
+1. Under **APIs & Services → Library** må disse være slått på:
    - **Google Analytics Data API**
    - **Google Search Console API**
-3. Under **IAM & Admin → Service Accounts**, lag en tjenestekonto, for eksempel «seo-leser». Den trenger ingen roller i prosjektet.
-4. Åpne tjenestekontoen → **Keys → Add key → Create new key → JSON**. En fil lastes ned. Del den ikke med noen.
-5. Kopier e-postadressen til tjenestekontoen (slutter på `iam.gserviceaccount.com`).
-6. **Analytics:** Admin → Property access management → legg til e-postadressen med rollen **Viewer** (Leser).
-7. **Search Console:** Innstillinger → Brukere og tillatelser → legg til e-postadressen med tillatelsen **Begrenset**.
-8. I Netlify, legg til miljøvariabelen `GOOGLE_SA_JSON`. Lim inn hele innholdet i JSON-filen. Huk av for **Contains secret values**.
-9. Slett JSON-filen fra maskinen når den er lagt inn.
+2. **Google Auth Platform → Branding**: fyll inn appnavn (for eksempel «Danbolt admin») og e-post.
+3. **Audience**: velg **External**, og trykk **Publish app** slik at statusen blir **In production**. Står den på «Testing», slutter innloggingen å virke etter 7 dager.
+4. **Clients → Create client**: velg typen **Desktop app** og gi den et navn. Last ned JSON-filen.
+
+### Hent refresh-token
+
+5. Kjør dette i prosjektmappen, med stien til filen fra steg 4:
+
+   ```
+   node scripts/hent-google-token.mjs ~/Downloads/client_secret_XXXX.json
+   ```
+
+6. Google åpnes i nettleseren. Logg inn med kontoen som eier Analytics og Search Console. Google varsler at appen ikke er bekreftet: trykk **Advanced → Go to Danbolt admin**. Det er din egen app, så det er trygt. Huk av for begge lesetilgangene.
+7. Terminalen viser tre verdier. Legg dem inn i Netlify (**Project configuration → Environment variables**), og huk av for **Contains secret values** på alle:
+   - `GOOGLE_CLIENT_ID`
+   - `GOOGLE_CLIENT_SECRET`
+   - `GOOGLE_REFRESH_TOKEN`
+8. Tøm terminalen og slett JSON-filen fra Nedlastinger.
+
+Trekker du tilgangen tilbake under myaccount.google.com → Sikkerhet → Tredjepartstilgang, slutter tallene å komme. Kjør da steg 5–7 på nytt.
 
 ## 3. Ta endringene i bruk
 

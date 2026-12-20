@@ -1,31 +1,33 @@
 // Henter ferske tall fra Google Analytics 4 og Search Console for admin-siden.
-// Krever miljøvariabelen GOOGLE_SA_JSON i Netlify: hele JSON-nøkkelen til en
-// Google-tjenestekonto med lesetilgang (Leser i Analytics, Begrenset i Search Console).
+// Logger inn som Tine (OAuth) med bare lesetilgang. Krever tre miljøvariabler i Netlify:
+// GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET og GOOGLE_REFRESH_TOKEN.
+// Lag refresh-tokenet med `node scripts/hent-google-token.mjs` (se docs/admin-oppsett.md).
 // Siden er beskyttet av innloggingen i netlify/edge-functions/admin-innlogging.js.
-import crypto from 'node:crypto';
 
 const GA4 = process.env.GA4_PROPERTY || '425174342';
 const GSC = process.env.GSC_SITE || 'https://danbolt.no/';
 const KI = /chatgpt|openai|gemini|bard|perplexity|copilot|claude|anthropic/i;
 const HENDELSER = ['klikk_telefon', 'klikk_epost', 'last_ned_bok'];
 
-const b64url = (b) => Buffer.from(b).toString('base64url');
+const OPPSETT = ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REFRESH_TOKEN'];
 
-async function tilgang(sa) {
-  const na = Math.floor(Date.now() / 1000);
-  const hode = b64url(JSON.stringify({alg: 'RS256', typ: 'JWT'}));
-  const krav = b64url(JSON.stringify({
-    iss: sa.client_email,
-    scope: 'https://www.googleapis.com/auth/analytics.readonly https://www.googleapis.com/auth/webmasters.readonly',
-    aud: 'https://oauth2.googleapis.com/token', iat: na, exp: na + 3600,
-  }));
-  const signatur = crypto.createSign('RSA-SHA256').update(`${hode}.${krav}`).sign(sa.private_key, 'base64url');
+async function tilgang() {
   const svar = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-    body: new URLSearchParams({grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${hode}.${krav}.${signatur}`}),
+    body: new URLSearchParams({
+      grant_type: 'refresh_token',
+      client_id: process.env.GOOGLE_CLIENT_ID.trim(),
+      client_secret: process.env.GOOGLE_CLIENT_SECRET.trim(),
+      refresh_token: process.env.GOOGLE_REFRESH_TOKEN.trim(),
+    }),
   });
-  const data = await svar.json();
-  if (!svar.ok) throw new Error('Google godtok ikke tjenestekontoen: ' + (data.error_description || data.error || svar.status));
+  const data = await svar.json().catch(() => ({}));
+  if (!svar.ok) {
+    const grunn = data.error === 'invalid_grant'
+      ? 'tilgangen er trukket tilbake eller utløpt. Kjør scripts/hent-google-token.mjs på nytt'
+      : (data.error_description || data.error || svar.status);
+    throw new Error('Google godtok ikke innloggingen: ' + grunn);
+  }
   return data.access_token;
 }
 
@@ -116,17 +118,16 @@ async function searchConsole(token) {
 
 export default async () => {
   const ut = {hentet: new Date().toISOString(), analytics: null, searchConsole: null, feil: {}};
-  const raw = process.env.GOOGLE_SA_JSON;
-  if (!raw) {
-    ut.feil.oppsett = 'Google-tjenestekontoen er ikke lagt inn i Netlify ennå (GOOGLE_SA_JSON).';
+  const mangler = OPPSETT.filter((n) => !process.env[n]);
+  if (mangler.length) {
+    ut.feil.oppsett = `Google-innloggingen er ikke lagt inn i Netlify ennå (${mangler.join(', ')}).`;
     return Response.json(ut, {headers: {'Cache-Control': 'no-store'}});
   }
   let token;
   try {
-    const sa = JSON.parse(raw);
-    token = await tilgang(sa);
+    token = await tilgang();
   } catch (e) {
-    ut.feil.oppsett = e.message.startsWith('Google') ? e.message : 'GOOGLE_SA_JSON er ikke en gyldig nøkkelfil.';
+    ut.feil.oppsett = e.message.startsWith('Google') ? e.message : 'Kunne ikke nå Google: ' + e.message;
     return Response.json(ut, {headers: {'Cache-Control': 'no-store'}});
   }
   const [a, s] = await Promise.allSettled([analytics(token), searchConsole(token)]);
