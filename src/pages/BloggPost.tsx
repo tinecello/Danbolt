@@ -96,7 +96,7 @@ export default function BloggPost() {
         </p>
 
         {/* Animert illustrasjon */}
-        {post.slug === 'etterklangstid-kirke' && <EtterklangAnimasjon />}
+        {post.slug === 'kartlegging-for-nytt-lydanlegg-kirke' && <EtterklangAnimasjon />}
         {post.slug === 'absorpsjon-vs-diffusjon' && <AbsorpsjonDiffusjonAnimasjon />}
         {post.slug === 'taletydelighet-sti' && <TaletydelighetAnimasjon />}
         {post.slug === 'ns8175-etterklangskrav' && <NS8175Animasjon />}

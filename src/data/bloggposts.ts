@@ -24,7 +24,7 @@ export interface Bloggpost {
 export const bloggposts: Bloggpost[] = [
   {
     id: '1',
-    slug: 'etterklangstid-kirke',
+    slug: 'kartlegging-for-nytt-lydanlegg-kirke',
     tittel: 'Derfor må du forstå rommet før du kjøper lydanlegg',
     seoTittel: 'Akustikk før nytt lydanlegg | Thorbjørn Danbolt',
     ingress: 'Et lydanlegg løser sjelden et rom-problem. Lær hvorfor akustikken må kartlegges før du investerer — og hvordan du unngår å betale for feil løsning.',
