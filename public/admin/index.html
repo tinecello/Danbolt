@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SEO-oversikt – Danbolt admin</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="topp">
+  <div class="innhold">
+    <a class="logo" href="/">danbolt</a>
+    <span class="merkelapp">Admin</span>
+    <a class="loggut" href="/admin/logg-ut">Logg ut</a>
+  </div>
+</header>
+<main class="innhold">
+  <div class="tittelrad">
+    <div>
+      <h1>SEO-oversikt</h1>
+      <p class="ingress" id="ingress">Henter ferske tall …</p>
+    </div>
+    <button type="button" class="knapp" id="oppdater">Oppdater</button>
+  </div>
+
+  <div class="varsel" id="varsel" hidden></div>
+
+  <section aria-labelledby="h-nokkel">
+    <h2 id="h-nokkel">Siste 28 dager</h2>
+    <p class="notat">Endringen er sammenlignet med de 28 dagene før. Search Console ligger tre dager etter.</p>
+    <div class="fliser" id="fliser"></div>
+  </section>
+
+  <section class="to">
+    <div class="kort"><h2>Dette fungerer</h2><ul class="punkter" id="fungerer"><li class="laster">Henter …</li></ul></div>
+    <div class="kort"><h2>Dette må vi jobbe med</h2><ul class="punkter" id="jobbe"><li class="laster">Henter …</li></ul></div>
+  </section>
+
+  <section class="kort" aria-labelledby="h-utvikling">
+    <h2 id="h-utvikling">Utvikling siste 90 dager</h2>
+    <div class="forklaring"><span class="strek s1"></span>Klikk fra Google <span class="strek s2"></span>Økter på nettstedet</div>
+    <div class="graf" id="graf-dager" role="img" aria-label="Klikk fra Google og økter per dag de siste 90 dagene"></div>
+  </section>
+
+  <section class="kort" aria-labelledby="h-sok">
+    <h2 id="h-sok">Hva folk søker på</h2>
+    <p class="notat">Søk der danbolt.no ble vist i Google. Søk med plass 8–20 og mange visninger er de beste mulighetene: der kan litt bedre innhold gi mange flere klikk.</p>
+    <div class="tabellboks"><table>
+      <thead><tr><th>Søk</th><th class="tall">Klikk</th><th class="tall">Visninger</th><th class="tall">Klikkrate</th><th class="tall">Plass</th></tr></thead>
+      <tbody id="sok"></tbody>
+    </table></div>
+  </section>
+
+  <section class="to">
+    <div class="kort">
+      <h2>Sider i Google</h2>
+      <div class="tabellboks"><table>
+        <thead><tr><th>Side</th><th class="tall">Klikk</th><th class="tall">Visninger</th><th class="tall">Plass</th></tr></thead>
+        <tbody id="gsc-sider"></tbody>
+      </table></div>
+    </div>
+    <div class="kort">
+      <h2>Mest leste sider</h2>
+      <div class="tabellboks"><table>
+        <thead><tr><th>Side</th><th class="tall">Visninger</th></tr></thead>
+        <tbody id="ga-sider"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="to">
+    <div class="kort">
+      <h2>Hvor besøkene kommer fra</h2>
+      <p class="notat">KI-tjenester som ChatGPT og Gemini er markert.</p>
+      <div class="graf" id="graf-kilder" role="img" aria-label="Økter per kilde de siste 28 dagene"></div>
+    </div>
+    <div class="kort">
+      <h2>Henvendelser</h2>
+      <p class="notat">Klikk som måles som nøkkelhendelser.</p>
+      <div class="tabellboks"><table>
+        <thead><tr><th>Hendelse</th><th class="tall">Siste 28 dager</th><th class="tall">Før det</th></tr></thead>
+        <tbody id="hendelser"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="kort" aria-labelledby="h-arbeid">
+    <h2 id="h-arbeid">Arbeidsliste</h2>
+    <p class="feiltekst" id="arbeid-feil" hidden></p>
+    <div class="tabellboks"><table>
+      <thead><tr><th>Område</th><th>Oppgave</th><th>Status</th><th>Neste steg</th><th class="tall">Endret</th></tr></thead>
+      <tbody id="oppgaver"></tbody>
+    </table></div>
+    <form class="ny" id="ny-oppgave">
+      <input name="omrade" placeholder="Område" aria-label="Område" maxlength="40">
+      <input name="oppgave" placeholder="Ny oppgave" aria-label="Ny oppgave" required maxlength="200">
+      <input name="neste" placeholder="Neste steg" aria-label="Neste steg" maxlength="200">
+      <button class="knapp" type="submit">Legg til</button>
+    </form>
+  </section>
+
+  <section class="kort" aria-labelledby="h-sjekk">
+    <h2 id="h-sjekk">Teknisk sjekk av hver side</h2>
+    <p class="notat">Alle sider i sitemapen hentes fra danbolt.no og sjekkes for tittel, beskrivelse, canonical, strukturdata, indeksering, tekstmengde og interne lenker.</p>
+    <div class="tabellboks"><table>
+      <thead><tr><th>Side</th><th>Vurdering</th><th class="tall">Ord</th><th class="tall">Lenker inn</th><th>Strukturdata</th><th>Merknad</th></tr></thead>
+      <tbody id="sjekk"></tbody>
+    </table></div>
+    <p class="notat" id="sitemaps"></p>
+  </section>
+
+  <details class="om">
+    <summary>Om tallene</summary>
+    <p>Tallene hentes direkte fra Google Analytics og Google Search Console hver gang siden åpnes. Analytics teller bare besøkende som har godtatt statistikk, så de reelle tallene er høyere. Search Console viser søk i Google og har omtrent tre dagers forsinkelse. Sidesjekken henter alle sider i sitemapen fra danbolt.no. Arbeidslisten lagres i Netlify.</p>
+  </details>
+</main>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>

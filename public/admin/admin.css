@@ -1,0 +1,58 @@
+@font-face{font-family:Manrope;src:url(/skrifter/manrope-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(/skrifter/manrope-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Cormorant;src:url(/skrifter/cormorant-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--mork:#25211f;--brun:#61554c;--lys:#f4f5f3;--panel:#fff;--linje:#e2ded9;--dempet:#66625e;--ok:#2f7d4f;--obs:#a8691b;--feil:#b3412f;--graf1:#61554c;--graf2:#a8b8c4;--ki:#b08a4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lys);color:var(--mork);font:15px/1.55 Manrope,system-ui,sans-serif}
+.innhold{max-width:1200px;margin:0 auto;padding:0 20px}
+.topp{background:var(--mork);color:var(--lys)}
+.topp .innhold{display:flex;align-items:center;gap:14px;height:56px}
+.logo{color:var(--lys);text-decoration:none;font-family:Cormorant,serif;font-size:24px}
+.merkelapp{font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #8a817a;border-radius:99px;padding:2px 10px}
+main{padding-top:28px;padding-bottom:60px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:Cormorant,serif;font-weight:500;margin:0}
+h1{font-size:40px;line-height:1.1}
+h2{font-size:24px;margin-bottom:8px}
+.tittelrad{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ingress{margin:6px 0 0;color:var(--dempet);max-width:70ch}
+.notat{font-size:13px;color:var(--dempet);margin:0 0 12px}
+.knapp{background:var(--mork);color:var(--lys);border:0;border-radius:99px;padding:9px 18px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.knapp:disabled{opacity:.5;cursor:wait}
+.knapp:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--brun);outline-offset:2px}
+.varsel{background:#fbefe6;border:1px solid #e8c6ad;border-radius:8px;padding:14px 16px}
+.varsel p{margin:0 0 4px}
+.kort{background:var(--panel);border:1px solid var(--linje);border-radius:10px;padding:20px}
+.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.fliser{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
+.flis{background:var(--panel);border:1px solid var(--linje);border-radius:10px;padding:16px}
+.flis .tall{font-family:Cormorant,serif;font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums}
+.flis .navn{font-size:13px;color:var(--dempet)}
+.flis .endring{font-size:13px;font-weight:600;margin-top:4px}
+.opp{color:var(--ok)}.ned{color:var(--feil)}.flat{color:var(--dempet)}
+.punkter{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.punkter .obs{color:var(--obs)}.punkter .bra{color:var(--ok)}
+.laster{color:var(--dempet);list-style:none;margin-left:-18px}
+.tabellboks{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--linje);vertical-align:top}
+th{font-size:12px;color:var(--dempet);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+td.tall,th.tall{text-align:right;white-space:nowrap}
+tr.mulighet td:first-child::after{content:"mulighet";margin-left:8px;font-size:11px;color:var(--obs);border:1px solid currentColor;border-radius:99px;padding:0 6px}
+.merke{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:0 8px;font-size:12px;white-space:nowrap}
+.merke.OK{color:var(--ok)}.merke.Se{color:var(--obs)}
+select,input{font:14px Manrope,sans-serif;border:1px solid var(--linje);border-radius:6px;padding:6px 8px;background:#fff;color:var(--mork)}
+.ny{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ny input[name=oppgave]{flex:2 1 240px}.ny input{flex:1 1 140px}
+.feiltekst{color:var(--feil)}
+.graf{position:relative;min-height:200px}
+.graf svg{display:block}
+.graf text{font-size:12px;fill:var(--dempet)}
+.tips{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--linje);box-shadow:0 4px 14px rgba(0,0,0,.08);border-radius:6px;padding:6px 10px;font-size:13px;opacity:0;white-space:nowrap}
+.forklaring{font-size:13px;color:var(--dempet);display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.strek{display:inline-block;width:18px;height:3px;border-radius:2px;margin-left:10px}.strek:first-child{margin-left:0}
+.s1{background:var(--graf1)}.s2{background:var(--graf2)}
+.tom{color:var(--dempet);font-size:14px}
+.om{color:var(--dempet);font-size:14px}
+.om summary{cursor:pointer}
+@media (max-width:600px){h1{font-size:32px}.kort{padding:16px}}
+.loggut{margin-left:auto;color:var(--lys);font-size:14px}
