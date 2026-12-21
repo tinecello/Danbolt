@@ -7,6 +7,10 @@
   const rad = (celler) => { const tr = document.createElement('tr'); celler.forEach(([t, k]) => tr.append(el('td', t, k))); return tr; };
   const tomRad = (tb, n, tekst) => { const tr = document.createElement('tr'); const td = el('td', tekst, 'tom'); td.colSpan = n; tr.append(td); tb.replaceChildren(tr); };
   const STATUS = ['Ikke startet', 'Pågår', 'Venter', 'Ferdig'];
+  // Rekkefølgen i listene: det som pågår øverst, ferdige oppgaver nederst med de nyeste først.
+  const REKKEFOLGE = ['Pågår', 'Ikke startet', 'Venter', 'Ferdig'];
+  const sorter = (x, y) => REKKEFOLGE.indexOf(x.status) - REKKEFOLGE.indexOf(y.status)
+    || (x.status === 'Ferdig' ? y.endret.localeCompare(x.endret) : 0) || x.nr - y.nr;
 
   let google = null, sider = null, oppgaver = null;
 
@@ -82,7 +86,7 @@
       if (h > 0) fung.push([`${tall(h)} klikk på telefon, e-post eller fagbok siste 28 dager.`, 'bra']);
     }
     if (oppgaver) {
-      oppgaver.filter((o) => o.status !== 'Ferdig').sort((x, y) => STATUS.indexOf(x.status) - STATUS.indexOf(y.status) || x.nr - y.nr)
+      oppgaver.filter((o) => o.status !== 'Ferdig').sort(sorter)
         .forEach((o) => jobb.push([`${o.oppgave} (${o.status.toLowerCase()})`]));
     }
     const fyll = (ul, l, tom) => ul.replaceChildren(...(l.length ? l : [[tom]]).map(([t, k]) => el('li', t, k)));
@@ -138,7 +142,7 @@
 
   function arbeidsliste() {
     if (!oppgaver) return;
-    const liste = [...oppgaver].sort((x, y) => STATUS.indexOf(x.status) - STATUS.indexOf(y.status) || x.nr - y.nr);
+    const liste = [...oppgaver].sort(sorter);
     $('oppgaver').replaceChildren(...liste.map((o) => {
       const tr = document.createElement('tr');
       tr.append(el('td', o.omrade), el('td', o.oppgave));

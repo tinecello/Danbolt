@@ -64,7 +64,9 @@ async function analytics(token) {
     {dateRanges: [p28, f28], metrics: [{name: 'activeUsers'}, {name: 'sessions'}, {name: 'keyEvents'}, {name: 'engagementRate'}]},
     {dateRanges: [{startDate: '89daysAgo', endDate: 'yesterday'}], dimensions: [{name: 'date'}], metrics: [{name: 'sessions'}], orderBys: [{dimension: {dimensionName: 'date'}}], limit: 100},
     {dateRanges: [p28], dimensions: [{name: 'sessionSource'}], metrics: [{name: 'sessions'}], orderBys: [{metric: {metricName: 'sessions'}, desc: true}], limit: 50},
-    {dateRanges: [p28], dimensions: [{name: 'pagePath'}], metrics: [{name: 'screenPageViews'}], orderBys: [{metric: {metricName: 'screenPageViews'}, desc: true}], limit: 15},
+    {dateRanges: [p28], dimensions: [{name: 'pagePath'}], metrics: [{name: 'screenPageViews'}], orderBys: [{metric: {metricName: 'screenPageViews'}, desc: true}], limit: 15,
+      // Admin-siden skal ikke stå i listen over mest leste sider.
+      dimensionFilter: {notExpression: {filter: {fieldName: 'pagePath', stringFilter: {matchType: 'BEGINS_WITH', value: '/admin'}}}}},
     {dateRanges: [p28, f28], dimensions: [{name: 'eventName'}], metrics: [{name: 'eventCount'}],
       dimensionFilter: {filter: {fieldName: 'eventName', inListFilter: {values: HENDELSER}}}},
   ]});
