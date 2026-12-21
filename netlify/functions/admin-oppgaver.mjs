@@ -22,7 +22,8 @@ const START = [
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
 
 export default async (req) => {
-  const lager = getStore('admin');
+  // Sterk konsistens: to lagringer rett etter hverandre skal ikke overskrive hverandre.
+  const lager = getStore({name: 'admin', consistency: 'strong'});
   let liste = (await lager.get('oppgaver', {type: 'json'})) || START;
   if (req.method === 'GET') return json({oppgaver: liste});
   if (req.method !== 'POST') return json({feil: 'Ikke tillatt'}, 405);
