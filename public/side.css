@@ -94,3 +94,24 @@ main{padding:44px 22px 72px}
 .oppsummert.punkter li:last-child{margin-bottom:0}
 .oppsummert.punkter li::before{content:"✓";position:absolute;left:0;top:0;color:#4d6b58;font-weight:700}
 @media(max-width:760px){.oppsummert.punkter{padding:20px 20px 18px}.oppsummert.punkter li{font-size:16px;padding-left:22px}}
+/* /radgivning/ */
+.etterklang{background:#25211f;color:#f4f5f3;margin:64px -4vw 0;padding:72px 4vw 64px}
+.etterklang>*{max-width:1120px;margin-left:auto;margin-right:auto}
+.etterklang h2{margin-top:0}
+.etterklang .ek-inn{font-size:18px;color:#ded8d1}
+.ek-valg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:30px}
+.ek-valg button{font:400 15px 'Manrope',sans-serif;min-height:44px;padding:10px 18px;border:1px solid #8b8076;background:transparent;color:#f4f5f3;cursor:pointer}
+.ek-valg button[aria-pressed=true]{background:#f4f5f3;color:#25211f}
+.ek-valg button:focus-visible,.ek-valg input:focus-visible{outline-color:var(--messing)}
+.ek-valg label{display:flex;align-items:center;gap:9px;min-height:44px;margin-left:8px;font-size:15px;cursor:pointer}
+.ek-valg input{width:20px;height:20px;accent-color:var(--messing)}
+.etterklang canvas{display:block;width:100%;min-height:240px}
+.etterklang .ek-svar{font-size:20px;line-height:1.5;min-height:3em;margin-top:20px;margin-bottom:4px}
+.etterklang .ek-note{font-size:14px;color:#ded8d1;margin-bottom:0}
+.tjenester h3{margin-bottom:12px}
+.tjenester p:last-child{margin-bottom:0}
+.eksempel{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;margin-top:88px}
+.eksempel figure{margin:0}
+.eksempel h2{margin-top:0}
+@media(max-width:760px){.etterklang{margin:44px -22px 0;padding:48px 22px 44px}.ek-valg label{margin-left:0}.etterklang .ek-svar{font-size:17px}.eksempel{grid-template-columns:1fr;gap:26px;margin-top:60px}}
+@media(min-width:761px){.tjenester{grid-template-columns:1fr 1fr}.tjenester section:first-child{grid-row:span 3}}
