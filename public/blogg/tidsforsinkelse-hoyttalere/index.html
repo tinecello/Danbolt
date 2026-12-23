@@ -73,6 +73,13 @@
 
 <h2>Slik løses det</h2>
 <p>Et moderne lydanlegg har en digital lydprosessor (DSP). Den kan holde igjen signalet til de bakre høyttalerne akkurat så lenge som lyden trenger for å komme dit fra høyttalerne foran. Da når de to lydene lytteren samtidig og smelter sammen til én tydelig stemme.</p>
+<div class="tidslyd" id="tidslyd">
+<h3>Ett ord, <em>to høyttalere</em></h3>
+<div class="tl-valg"><button type="button" data-pa="0" aria-pressed="false">Uten tidsforsinkelse</button><button type="button" data-pa="1" aria-pressed="false">Med tidsforsinkelse</button></div>
+<svg role="img" aria-label="Lengdesnitt av et kirkerom med en høyttaler foran og en lenger bak. Uten tidsforsinkelse når samme ord bakerste benk to ganger, 42 millisekunder fra hverandre. Med tidsforsinkelse kommer ordet fram samtidig fra begge."></svg>
+<p class="tl-svar">Uten tidsforsinkelse når samme ord bakerste benk to ganger.</p>
+<p class="tl-note">Regneeksempel med 15 meter mellom høyttalerne. I kirken settes forsinkelsen etter måling i rommet.</p>
+</div>
 <p>Ofte legger man til noen få millisekunder ekstra. Da kommer lyden fra de fremre høyttalerne først, og hørselen oppfatter at stemmen kommer forfra, fra prekestolen eller lesepulten. De bakre høyttalerne gir bare mer tydelighet, uten at de trekker oppmerksomheten mot seg.</p>
 <p>Forsinkelsen bør settes ut fra måling i rommet, ikke bare avstand på tegning. Høyttalerne står sjelden på en rett linje, og folk sitter på mange ulike plasser.</p>
 
@@ -101,6 +108,7 @@
   <nav aria-label="Bunnmeny"><a href="/">Forsiden</a><a href="/kirkelydpakken/">Kirkelydpakken</a><a href="/nytt-lydanlegg-i-kirken/">Nytt lydanlegg</a><a href="/radgivning/">Rådgivning</a><a href="/teleslynge-i-kirken/">Teleslynge</a><a href="/referanser/">Referanser</a><a href="/blogg/">Fagstoff</a><a href="/boka/">Fagboken</a><a href="/personvern/">Personvern</a><button type="button" id="endre-samtykke">Informasjonskapsler</button></nav>
 </footer>
 <script src="/side.js"></script>
+<script src="/tidsforsinkelse.js" defer></script>
 <script src="/klikk.js" defer></script>
 </body>
 </html>
