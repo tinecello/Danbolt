@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://danbolt.no/og-danbolt.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Når flere høyttalere gjør talen utydeligere","description":"Når to høyttalerpar spiller samme tale uten tidsforsinkelse, blir talen utydelig i kirken, og høyere volum hjelper ikke. Slik løses det.","image":"https://danbolt.no/og-danbolt.jpg","datePublished":"2026-12-18","dateModified":"2026-12-20","inLanguage":"nb","mainEntityOfPage":"https://danbolt.no/blogg/tidsforsinkelse-hoyttalere/","author":{"@id":"https://danbolt.no/#thorbjorn"},"publisher":{"@id":"https://danbolt.no/#virksomhet"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvorfor blir talen utydelig når kirken har mange høyttalere?","acceptedAnswer":{"@type":"Answer","text":"Lyd bruker omtrent 3 millisekunder per meter. Spiller høyttalere langt fra hverandre samme tale samtidig, når stemmen lytteren flere ganger med litt ulik forsinkelse. Det visker ut konsonantene og gjør talen hul og urolig."}},{"@type":"Question","name":"Hva er delay på høyttalere?","acceptedAnswer":{"@type":"Answer","text":"Delay, eller tidsforsinkelse, betyr at lydprosessoren holder igjen signalet til høyttalerne lenger bak i rommet, slik at lyden fra dem kommer fram samtidig med eller like etter lyden fra høyttalerne foran."}},{"@type":"Question","name":"Hjelper det å skru opp lyden?","acceptedAnswer":{"@type":"Answer","text":"Nei. Problemet skyldes tid, ikke volum. Høyere lyd gir bare høyere, like utydelig tale og mer klang i rommet."}}]},{"@type":"Person","@id":"https://danbolt.no/#thorbjorn","name":"Thorbjørn Danbolt","url":"https://danbolt.no/#om","image":"https://danbolt.no/thorbjorn-portrett.jpg","jobTitle":"Teknisk rådgiver, lyd og akustikk","worksFor":{"@id":"https://danbolt.no/#virksomhet"}},{"@type":"ProfessionalService","@id":"https://danbolt.no/#virksomhet","name":"Danbolt – Lydteknikk for kirkerom","url":"https://danbolt.no/","telephone":"+4797721779","email":"thorbjorn@danbolt.no","image":"https://danbolt.no/og-danbolt.jpg","address":{"@type":"PostalAddress","addressLocality":"Lørenskog","addressCountry":"NO"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Danbolt","item":"https://danbolt.no/"},{"@type":"ListItem","position":2,"name":"Fagstoff","item":"https://danbolt.no/blogg/"},{"@type":"ListItem","position":3,"name":"Når flere høyttalere gjør talen utydeligere","item":"https://danbolt.no/blogg/tidsforsinkelse-hoyttalere/"}]}]}</script>
-<meta name="theme-color" content="#25211f">
+<meta name="theme-color" content="#1b2c46">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -29,11 +29,11 @@
   <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
   <nav id="meny" aria-label="Hovedmeny">
     <a href="/kirkelydpakken/">Kirkelydpakken</a>
-    <a href="https://kirker.danbolt.no/">Installasjoner</a>
     <a href="/nytt-lydanlegg-i-kirken/">Nytt lydanlegg</a>
     <a href="/radgivning/">Rådgivning</a>
     <a href="/blogg/" aria-current="page">Fagstoff</a>
     <a href="/#om">Om</a>
+    <a href="https://kirker.danbolt.no/">Brukerveiledninger</a>
     <a href="/#kontakt" class="kontakt">Kontakt</a>
   </nav>
 </header>
@@ -73,6 +73,13 @@
 
 <h2>Slik løses det</h2>
 <p>Et moderne lydanlegg har en digital lydprosessor (DSP). Den kan holde igjen signalet til de bakre høyttalerne akkurat så lenge som lyden trenger for å komme dit fra høyttalerne foran. Da når de to lydene lytteren samtidig og smelter sammen til én tydelig stemme.</p>
+<div class="tidslyd" id="tidslyd">
+<h3>Ett ord, <em>to høyttalere</em></h3>
+<div class="tl-valg"><button type="button" data-pa="0" aria-pressed="false">Uten tidsforsinkelse</button><button type="button" data-pa="1" aria-pressed="false">Med tidsforsinkelse</button></div>
+<svg role="img" aria-label="Lengdesnitt av et kirkerom med en høyttaler foran og en lenger bak. Uten tidsforsinkelse når samme ord bakerste benk to ganger, 42 millisekunder fra hverandre. Med tidsforsinkelse kommer ordet fram samtidig fra begge."></svg>
+<p class="tl-svar">Uten tidsforsinkelse når samme ord bakerste benk to ganger.</p>
+<p class="tl-note">Regneeksempel med 15 meter mellom høyttalerne. I kirken settes forsinkelsen etter måling i rommet.</p>
+</div>
 <p>Ofte legger man til noen få millisekunder ekstra. Da kommer lyden fra de fremre høyttalerne først, og hørselen oppfatter at stemmen kommer forfra, fra prekestolen eller lesepulten. De bakre høyttalerne gir bare mer tydelighet, uten at de trekker oppmerksomheten mot seg.</p>
 <p>Forsinkelsen bør settes ut fra måling i rommet, ikke bare avstand på tegning. Høyttalerne står sjelden på en rett linje, og folk sitter på mange ulike plasser.</p>
 
@@ -101,6 +108,7 @@
   <nav aria-label="Bunnmeny"><a href="/">Forsiden</a><a href="/kirkelydpakken/">Kirkelydpakken</a><a href="/nytt-lydanlegg-i-kirken/">Nytt lydanlegg</a><a href="/radgivning/">Rådgivning</a><a href="/teleslynge-i-kirken/">Teleslynge</a><a href="/referanser/">Referanser</a><a href="/blogg/">Fagstoff</a><a href="/boka/">Fagboken</a><a href="/personvern/">Personvern</a><button type="button" id="endre-samtykke">Informasjonskapsler</button></nav>
 </footer>
 <script src="/side.js"></script>
+<script src="/tidsforsinkelse.js" defer></script>
 <script src="/klikk.js" defer></script>
 </body>
 </html>

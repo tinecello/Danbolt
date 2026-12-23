@@ -15,13 +15,14 @@
 <meta property="og:image" content="https://danbolt.no/og-danbolt.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://danbolt.no/kirkelydpakken/#tjeneste","name":"Kirkelydpakken","serviceType":"Lydanlegg for kirker","description":"Kirkelydpakken er et komplett lydanlegg for kirken, med ett enkelt betjeningspanel. Fra måling og prosjektering til montering, opplæring og oppfølging.","url":"https://danbolt.no/kirkelydpakken/","provider":{"@id":"https://danbolt.no/#virksomhet"},"areaServed":{"@type":"Country","name":"Norge"},"audience":{"@type":"Audience","audienceType":"Kirkelige fellesråd, kirkeverger og menighetsråd"}},{"@type":"ProfessionalService","@id":"https://danbolt.no/#virksomhet","name":"Danbolt – Lydteknikk for kirkerom","url":"https://danbolt.no/","telephone":"+4797721779","email":"thorbjorn@danbolt.no","image":"https://danbolt.no/og-danbolt.jpg","address":{"@type":"PostalAddress","addressLocality":"Lørenskog","addressCountry":"NO"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Danbolt","item":"https://danbolt.no/"},{"@type":"ListItem","position":2,"name":"Kirkelydpakken","item":"https://danbolt.no/kirkelydpakken/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvordan virker betjeningspanelet?","acceptedAnswer":{"@type":"Answer","text":"Panelet har en skyvekontroll for hver mikrofon og faste programmer for arrangementene kirken har. Ett trykk, så er lyden klar for gudstjeneste eller konsert. Lyden er stilt inn for rommet og låst, så anlegget låter likt hver gang, uansett hvem som slår det på."}},{"@type":"Question","name":"Kan alle kirkene i fellesrådet få lik betjening?","acceptedAnswer":{"@type":"Answer","text":"Ja. Panelet kan se likt ut og virke på samme måte i alle kirkene. Stange, Ottestad og Romedal kirke i Stange kirkelige fellesråd har den samme berøringsskjermen."}},{"@type":"Question","name":"Hva skjer under befaringen?","acceptedAnswer":{"@type":"Answer","text":"Jeg måler akustikken, ser på dagens utstyr og kabler og snakker med dem som bruker kirken. Etterpå får dere et forslag til løsning og et kostnadsoverslag."}},{"@type":"Question","name":"Kan vår egen elektriker montere anlegget?","acceptedAnswer":{"@type":"Answer","text":"Ja. Anlegget kan kobles opp på forhånd og sendes til kirken med monteringsanvisning til deres egen elektriker."}},{"@type":"Question","name":"Hva skjer etter at anlegget er overlevert?","acceptedAnswer":{"@type":"Answer","text":"Jeg går gjennom anlegget med de ansatte og leverer dokumentasjon. Jeg følger også opp etter de første ukene, og kirken får en egen nettside med brukerveiledning."}}],"@id":"https://danbolt.no/kirkelydpakken/#sporsmal"}]}</script>
-<meta name="theme-color" content="#25211f">
+<meta name="theme-color" content="#1b2c46">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/skrifter/cormorant-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/side.css">
+<link rel="stylesheet" href="/systemoversikt.css">
 </head>
 <body>
 <header class="topp">
@@ -29,11 +30,11 @@
   <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
   <nav id="meny" aria-label="Hovedmeny">
     <a href="/kirkelydpakken/" aria-current="page">Kirkelydpakken</a>
-    <a href="https://kirker.danbolt.no/">Installasjoner</a>
     <a href="/nytt-lydanlegg-i-kirken/">Nytt lydanlegg</a>
     <a href="/radgivning/">Rådgivning</a>
     <a href="/blogg/">Fagstoff</a>
     <a href="/#om">Om</a>
+    <a href="https://kirker.danbolt.no/">Brukerveiledninger</a>
     <a href="/#kontakt" class="kontakt">Kontakt</a>
   </nav>
 </header>
@@ -46,15 +47,52 @@
 <h2>Dette får kirken</h2>
 <ul>
 <li><strong>Et enkelt betjeningspanel</strong> med volumfeidere og faste programmer. Ett trykk, så er lyden klar for gudstjeneste eller konsert.</li>
-<li><strong>En lydprosessor (DSP)</strong> som styrer hele anlegget. Den forsinker lyden til høyttalerne lenger bak i kirken, slik at lyden når alle benkene samtidig og oppleves å komme fra talestolen.</li>
+<li><strong>En lydprosessor (DSP)</strong> som styrer hele anlegget. Den er stilt inn for kirkerommet. Har kirken høyttalere lenger bak, sørger den også for at <a href="/blogg/tidsforsinkelse-hoyttalere/">lyden når alle benkene samtidig</a>.</li>
 <li><strong>Mikrofoner, forsterker og høyttalere</strong> valgt etter rommet. Utstyr dere har fra før, brukes videre der det holder mål.</li>
+<li><strong>Faste koblingspunkter</strong> der musikere, solister og teknikere står, merket og med korte kabler. Da slipper dere kabelkveiler og løse ledninger på gulvet. <a href="#koblingspunkter">Se koblingspunktene</a>.</li>
+<li><strong>Diskret montering</strong> som tar hensyn til kirkerommet og kravene fra Riksantikvaren.</li>
 <li><strong>En egen nettside for kirken</strong> med brukerveiledning for ansatte og gjestebrukere.</li>
 </ul>
 <figure><img src="/bilder/stange-betjeningspanel-1026.jpg" alt="Betjeningspanelet i Stange kirke med kirkenavnet øverst, volumfeidere for mikrofoner, kirkeklokker, ekstern mikser og master, og knapper for medhør og sangermonitor" width="1026" height="576" loading="lazy" decoding="async"><figcaption>Betjeningspanelet i Stange kirke. Kirkenavnet står øverst, og hver mikrofon har sin egen skyvekontroll.</figcaption></figure>
+</div>
+<div class="bred systemfelt">
+<div id="kirkelydpakken-systemoversikt">
+  <section class="story-product" aria-labelledby="systemoversikt-tittel">
+    
+    <h2 id="systemoversikt-tittel" style="margin-top:0">Slik henger anlegget sammen</h2>
+    <div class="system-drawing"><div class="package-frame"><span>Kirkelydpakken</span></div>
+      <svg class="connections" aria-hidden="true"><defs><marker id="story-audio-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L7 4 L1 7" style="stroke:#1b2c46;fill:none;stroke-width:1.5"></path></marker><marker id="story-control-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L7 4 L1 7" style="stroke:#435778;fill:none;stroke-width:1.5"></path></marker></defs><path class="control-path"></path><path class="audio-a"></path><path class="audio-b"></path><path class="audio-c"></path><circle class="control-dot" r="4" opacity="0"></circle><circle class="audio-dot" r="4" opacity="0"></circle></svg>
+      <div class="panel-group">
+        <div class="panel-label">Betjeningspanel</div>
+        <div class="panel-screen" role="img" aria-label="Betjeningspanel med faktisk skjermbilde. Bevegelsen viser styring og lyd langs forbindelsene."><canvas class="actual-panel" width="1026" height="576">Betjeningspanel med volumfeidere og knapper.</canvas></div>
+      </div>
+      <div class="control-label">Styring</div>
+      <div class="system-node microphones"><i data-lucide="mic" aria-hidden="true"></i><span>Mikrofoner</span></div>
+      <div class="system-node processor"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><span>Lydprosessor (DSP)</span></div>
+      <div class="system-node amplifier"><i data-lucide="audio-lines" aria-hidden="true"></i><span>Forsterker</span></div>
+      <div class="system-node speakers"><i data-lucide="speaker" aria-hidden="true"></i><span>Høyttalere</span></div>
+    </div>
+    <div class="legend"><span><i class="line-key control-key"></i>Styring fra panelet</span><span><i class="line-key audio-key"></i>Lydsignal</span></div>
+    <div class="motion-controls"><button type="button" class="motion-toggle cursor-interaction" aria-pressed="false">Pause bevegelse</button></div>
+    <p class="equipment-note">Mikrofoner, forsterker og høyttalere er tilkoblet utstyr. Her kan eksisterende utstyr brukes eller oppgraderes etter behov.</p>
+    <details class="technician"><summary class="cursor-interaction">For lydteknikere</summary><p>Ekstern mikser kan inngå i løsningen, med en egen panelside for profesjonelle brukere.</p><div class="tech-route"><span>Ekstern mikser</span><span aria-hidden="true">→</span><span>Lydprosessor (DSP)</span></div></details>
+  </section>
+</div>
+</div>
+<section class="bred kobling" id="koblingspunkter" aria-labelledby="kobling-tittel">
+<h2 id="kobling-tittel">Koblingspunktene</h2>
+<p>Uttakene sitter fast der de brukes, og er merket. Den som skal lese, synge eller spille, trenger bare en kort kabel. Resten av kablingen ligger fast.</p>
+<div class="kobling-kort">
+<figure><img src="/bilder/koblingspunkt-lesepult-900.webp" width="900" height="675" loading="lazy" decoding="async" alt="Lite uttak på veggen med to mikrofonkontakter, merket Lesepult og Mik 5, med kabelkanal i veggens farge"><figcaption><strong>Ved lesepulten</strong>Uttakene er merket «Lesepult» og «Mik 5». De samme navnene står på panelet, så det er lett å finne riktig skyvekontroll. <span>Vang kirke</span></figcaption></figure>
+<figure><img src="/bilder/koblingspunkt-trapp-720.webp" width="720" height="540" loading="lazy" decoding="async" alt="Små svarte uttak montert langs siden av en trapp, med kabler som følger kanten ned"><figcaption><strong>Langs trappen</strong>Små uttak på trappevangen. Kablene følger kanten ned. <span>Stange kirke</span></figcaption></figure>
+<figure><img src="/bilder/koblingspunkt-ekstern-mikser-460.webp" width="460" height="345" loading="lazy" decoding="async" alt="Uttak merket Ekstern miks, med venstre og høyre kanal, rett under betjeningspanelet"><figcaption><strong>Ekstern mikser</strong>Ett uttak med venstre og høyre kanal, rett under panelet. Her kobler teknikeren til mikseren ved konserter. Musikk fra telefonen kommer også inn denne veien, fra Bluetooth-enheten på mikseren. <span>Stange kirke</span></figcaption></figure>
+</div>
+</section>
+<div class="tekst">
 <h2>Laget for alt som skjer i kirken</h2>
 <ul>
 <li><strong>Gudstjeneste:</strong> Talen skal høres tydelig også på bakerste benk, uten at salmesang og orgel blir borte.</li>
-<li><strong>Begravelse:</strong> Ulike byråer bruker kirken, og anlegget skal være lett å tilpasse hver seremoni.</li>
+<li><strong>Begravelse:</strong> Ulike byråer bruker kirken, og anlegget skal være lett å tilpasse hver seremoni. Musikk kan spilles trådløst fra telefonen. Bluetooth-enheten er koblet til ekstern mikser, og volumet styres med «Ekstern mikser» på panelet.</li>
 <li><strong>Bryllup:</strong> Solister, musikere og familier har egne ønsker til musikk og opplegg.</li>
 <li><strong>Konsert:</strong> Teknikere utenfra får oversikt over tilkoblinger, strøm og teknisk dokumentasjon. En ekstern mikser kan kobles til, med en egen panelside for profesjonelle brukere.</li>
 </ul>
@@ -100,6 +138,7 @@
   <nav aria-label="Bunnmeny"><a href="/">Forsiden</a><a href="/kirkelydpakken/">Kirkelydpakken</a><a href="/nytt-lydanlegg-i-kirken/">Nytt lydanlegg</a><a href="/radgivning/">Rådgivning</a><a href="/teleslynge-i-kirken/">Teleslynge</a><a href="/referanser/">Referanser</a><a href="/blogg/">Fagstoff</a><a href="/boka/">Fagboken</a><a href="/personvern/">Personvern</a><button type="button" id="endre-samtykke">Informasjonskapsler</button></nav>
 </footer>
 <script src="/side.js"></script>
+<script src="/systemoversikt.js" defer></script>
 <script src="/klikk.js" defer></script>
 </body>
 </html>

@@ -4,76 +4,76 @@
 @font-face{font-family:'Manrope';font-weight:400;font-display:swap;src:url(/skrifter/manrope-400.woff2) format('woff2')}
 @font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(/skrifter/manrope-600.woff2) format('woff2')}
 @font-face{font-family:"Michroma";font-weight:400;font-style:normal;font-display:swap;src:url(/skrifter/michroma-400.woff2) format("woff2")}
-:root{--messing:#b08a4a;--messing-mork:#86652d;--skrift-logo:"Michroma",sans-serif}
+:root{--messing:#b08a4a;--messing-mork:#7b5b27;--skrift-logo:"Michroma",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f5f3;color:#25211f;font:400 17px/1.75 'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#f8f4eb;color:#1b2c46;font:400 17px/1.75 'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--messing-mork);outline-offset:5px}
-.topp :focus-visible,#samtykke :focus-visible{outline-color:var(--messing)}
+.topp :focus-visible,#samtykke :focus-visible,.bunn :focus-visible{outline-color:var(--messing)}
 h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,6vw,82px)}
 h2{font-size:clamp(32px,3.6vw,46px);margin:64px 0 18px}
 h3{font-size:27px}
 p{margin:0 0 20px}
 li{margin-bottom:10px}
-.topp{background:#25211f;color:#f4f5f3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:22px 4vw}
+.topp{border-bottom:1px solid #3d5573;background:#1b2c46;color:#f8f4eb;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:22px 4vw}
 .topp .logo{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ded8d1;text-decoration:none}
 .topp .logo img{display:block;width:190px;height:auto}
 .topp nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;font-size:13px}
 .topp nav a{text-decoration:none;padding:8px 0}
 .topp nav a:hover,.topp nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--messing);text-decoration-thickness:2px}
-.topp nav .kontakt{border:1px solid #8b8076;padding:11px 22px}
+.topp nav .kontakt{border:1px solid #8fa0b5;padding:11px 22px}
 .menyknapp{display:none}
 main{padding:72px 4vw 110px}
 .tekst,.bred{margin:0 auto;max-width:760px}
 .bred{max-width:1120px}
-.sti{font-size:14px;color:#66625e;margin-bottom:34px}
-.ingress{font-size:20px;line-height:1.65;color:#56534f;margin:26px 0 22px}
-.meta{font-size:14px;color:#66625e;margin:0 0 44px}
-.knapp{display:inline-block;background:#25211f;color:#f4f5f3;text-decoration:none;font-weight:600;font-size:15px;padding:16px 26px}
-.knapp:hover{background:#61554c}
-.knapp.lys{background:transparent;color:#25211f;box-shadow:inset 0 0 0 1px #61554c}
-.knapp.lys:hover{background:#e7e8e5}
+.sti{font-size:14px;color:#596274;margin-bottom:34px}
+.ingress{font-size:20px;line-height:1.65;color:#4a5363;margin:26px 0 22px}
+.meta{font-size:14px;color:#596274;margin:0 0 44px}
+.knapp{display:inline-block;background:#d0a45a;color:#1b2c46;text-decoration:none;font-weight:600;font-size:15px;padding:16px 26px}
+.knapp:hover{background:#e0b871}
+.knapp.lys{background:transparent;color:#1b2c46;box-shadow:inset 0 0 0 1px #435778}
+.knapp.lys:hover{background:#eee7d9}
 .knapper{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 8px}
-.liten{font-size:14px;color:#66625e}
-.boks{background:#e7e8e5;padding:32px;margin-top:64px}
+.liten{font-size:14px;color:#596274}
+.boks{background:#eee7d9;padding:32px;margin-top:64px}
 .boks h2{margin-top:0}
 .boks p:last-child{margin-bottom:0}
 .kort{list-style:none;padding:0;margin:56px 0 0}
-.kort li{border-top:1px solid #c9cbc6;margin:0;padding:34px 0}
+.kort li{border-top:1px solid #d5ccbc;margin:0;padding:34px 0}
 .kort h2{margin:0 0 12px;font-size:clamp(30px,3.2vw,42px)}
 .kort h2 a{text-decoration:none}
 .kort h2 a:hover{text-decoration:underline}
-.kort p{max-width:680px;margin-bottom:8px;color:#56534f}
+.kort p{max-width:680px;margin-bottom:8px;color:#4a5363}
 .deler{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:34px 56px;margin-top:30px}
-.deler section{border-top:1px solid #c9cbc6;padding-top:20px}
-.deler ol{padding-left:28px;margin:12px 0 0;font-size:15px;color:#56534f}
+.deler section{border-top:1px solid #d5ccbc;padding-top:20px}
+.deler ol{padding-left:28px;margin:12px 0 0;font-size:15px;color:#4a5363}
 .deler li{margin-bottom:4px}
 figure{margin:40px 0}
 figure img{display:block;width:100%;height:auto}
-figcaption{font-size:14px;color:#66625e;margin-top:10px}
+figcaption{font-size:14px;color:#596274;margin-top:10px}
 ol.steg{padding-left:24px}
 ol.steg li{margin-bottom:16px}
 blockquote{margin:34px 0;padding-left:26px;border-left:2px solid var(--messing);font:italic 400 27px/1.4 'Cormorant Garamond',serif}
-.bunn{background:#dedfdb;padding:56px 4vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;font-size:15px}
+.bunn{background:#1b2c46;color:#f8f4eb;padding:56px 4vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;font-size:15px}
 .bunn p{margin:0}
 .bunn nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 .bunn button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .tekst :is(p,li) a:not(.knapp),.bred :is(p,li) a:not(.knapp){color:var(--messing-mork)}
 #samtykke a{color:var(--messing)}
-#samtykke{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin-left:auto;background:#25211f;color:#f4f5f3;padding:22px 24px;font-size:15px;line-height:1.55;box-shadow:0 24px 60px -16px rgba(0,0,0,.5)}
+#samtykke{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin-left:auto;background:#1b2c46;color:#f8f4eb;padding:22px 24px;font-size:15px;line-height:1.55;box-shadow:0 24px 60px -16px rgba(0,0,0,.5)}
 #samtykke[hidden]{display:none}
-#samtykke p{margin:6px 0 16px;color:#d2cfcb}
+#samtykke p{margin:6px 0 16px;color:#ded8d1}
 #samtykke strong{font:400 28px 'Cormorant Garamond',serif}
-#samtykke button{font:600 15px 'Manrope',sans-serif;min-height:44px;padding:12px 20px;border:1px solid #f4f5f3;background:transparent;color:#f4f5f3;cursor:pointer;margin-right:8px}
-#samtykke .ja{background:#e7e8e5;color:#25211f}
+#samtykke button{font:600 15px 'Manrope',sans-serif;min-height:44px;padding:12px 20px;border:1px solid #f8f4eb;background:transparent;color:#f8f4eb;cursor:pointer;margin-right:8px}
+#samtykke .ja{background:#eee7d9;color:#1b2c46}
 @media(max-width:760px){
 body{font-size:16px}
 .topp{padding:13px 20px}
 .topp .logo{font-size:9px;letter-spacing:.06em}
 .topp .logo img{width:124px;height:auto}
-.js .menyknapp{display:block;background:none;border:1px solid #8b8076;color:#f4f5f3;font:400 15px 'Manrope',sans-serif;min-height:44px;padding:10px 14px}
-.js .topp nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;font-size:15px;border-top:1px solid #554d46;padding-top:12px}
+.js .menyknapp{display:block;background:none;border:1px solid #8fa0b5;color:#f8f4eb;font:400 15px 'Manrope',sans-serif;min-height:44px;padding:10px 14px}
+.js .topp nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;font-size:15px;border-top:1px solid #3d5573;padding-top:12px}
 .js .topp nav.apen{display:flex}
 .topp nav .kontakt{text-align:center}
 main{padding:44px 22px 72px}
@@ -82,7 +82,7 @@ main{padding:44px 22px 72px}
 }
 .bildepar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0}
 .bildepar figure{margin:0}
-.oppsummert{background:#fff;border-left:3px solid #61554c;padding:26px 30px 24px;margin:0 0 52px;box-shadow:0 18px 40px -30px rgba(37,33,31,.45)}
+.oppsummert{background:#fff;border-left:3px solid #435778;padding:26px 30px 24px;margin:0 0 52px;box-shadow:0 18px 40px -30px rgba(37,33,31,.45)}
 .oppsummert .merke{font:400 10px/1 var(--skrift-logo);letter-spacing:.08em;text-transform:uppercase;color:var(--messing-mork);margin:0 0 14px}
 .oppsummert p{font-size:18px;line-height:1.65;margin:0 0 12px}
 .oppsummert p:last-child{margin-bottom:0}
@@ -95,13 +95,13 @@ main{padding:44px 22px 72px}
 .oppsummert.punkter li::before{content:"✓";position:absolute;left:0;top:0;color:#4d6b58;font-weight:700}
 @media(max-width:760px){.oppsummert.punkter{padding:20px 20px 18px}.oppsummert.punkter li{font-size:16px;padding-left:22px}}
 /* /radgivning/ */
-.etterklang{background:#25211f;color:#f4f5f3;margin:64px -4vw 0;padding:72px 4vw 64px}
+.etterklang{background:#1b2c46;color:#f8f4eb;margin:64px -4vw 0;padding:72px 4vw 64px}
 .etterklang>*{max-width:1120px;margin-left:auto;margin-right:auto}
 .etterklang h2{margin-top:0}
 .etterklang .ek-inn{font-size:18px;color:#ded8d1}
 .ek-valg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:30px}
-.ek-valg button{font:400 15px 'Manrope',sans-serif;min-height:44px;padding:10px 18px;border:1px solid #8b8076;background:transparent;color:#f4f5f3;cursor:pointer}
-.ek-valg button[aria-pressed=true]{background:#f4f5f3;color:#25211f}
+.ek-valg button{font:400 15px 'Manrope',sans-serif;min-height:44px;padding:10px 18px;border:1px solid #8fa0b5;background:transparent;color:#f8f4eb;cursor:pointer}
+.ek-valg button[aria-pressed=true]{background:#f8f4eb;color:#1b2c46}
 .ek-valg button:focus-visible,.ek-valg input:focus-visible{outline-color:var(--messing)}
 .ek-valg label{display:flex;align-items:center;gap:9px;min-height:44px;margin-left:8px;font-size:15px;cursor:pointer}
 .ek-valg input{width:20px;height:20px;accent-color:var(--messing)}
@@ -115,3 +115,14 @@ main{padding:44px 22px 72px}
 .eksempel h2{margin-top:0}
 @media(max-width:760px){.etterklang{margin:44px -22px 0;padding:48px 22px 44px}.ek-valg label{margin-left:0}.etterklang .ek-svar{font-size:17px}.eksempel{grid-template-columns:1fr;gap:26px;margin-top:60px}}
 @media(min-width:761px){.tjenester{grid-template-columns:1fr 1fr}.tjenester section:first-child{grid-row:span 3}}
+/* Animasjonen i /blogg/tidsforsinkelse-hoyttalere/ */
+.tidslyd{background:#1b2c46;color:#f8f4eb;padding:34px 34px 28px;margin:36px 0 44px}.tidslyd h3{margin:0 0 20px;font-size:34px}.tl-valg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}.tl-valg button{font:500 15px 'Manrope',sans-serif;min-height:44px;padding:11px 20px;border:1px solid #8fa0b5;background:transparent;color:#f8f4eb;cursor:pointer}.tl-valg button[aria-pressed=true]{background:#f8f4eb;color:#1b2c46}.tl-valg button:focus-visible{outline-color:var(--messing)}.tidslyd svg{display:block;width:100%;height:auto}.tidslyd svg text{font:400 13px 'Manrope',sans-serif;fill:#ded8d1}.tidslyd .tl-svar{font-size:19px;line-height:1.5;min-height:3em;margin:18px 0 6px}.tidslyd .tl-note{font-size:14px;line-height:1.6;color:#ded8d1;margin:0}
+.systemfelt{background:#eee7d9;padding:48px 44px 28px;margin-top:48px}
+@media(max-width:760px){.tidslyd{margin-left:-22px;margin-right:-22px;padding:30px 22px}.systemfelt{margin-left:-22px;margin-right:-22px;padding:36px 22px 20px}}
+
+/* Koblingspunktene på /kirkelydpakken/ */
+.kobling{max-width:1120px;scroll-margin-top:110px}.kobling>p{max-width:760px}
+.kobling-kort{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:34px 0 20px}.kobling-kort figure{margin:0}
+.kobling-kort img{aspect-ratio:4/3;object-fit:cover}.kobling-kort figcaption{font-size:16px;line-height:1.65;color:#4a5363;margin-top:16px}
+.kobling-kort strong{display:block;font-size:18px;color:#1b2c46;margin-bottom:6px}.kobling-kort span{display:block;font-size:14px;color:#596274;margin-top:8px}
+@media(max-width:760px){.kobling-kort{grid-template-columns:1fr;gap:36px}}

@@ -8,11 +8,11 @@ HEAD_NAV = '''<header class="topp">
   <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
   <nav id="meny" aria-label="Hovedmeny">
     <a href="/kirkelydpakken/">Kirkelydpakken</a>
-    <a href="https://kirker.danbolt.no/">Installasjoner</a>
     <a href="/nytt-lydanlegg-i-kirken/">Nytt lydanlegg</a>
     <a href="/radgivning/">Rådgivning</a>
     <a href="/blogg/">Fagstoff</a>
     <a href="/#om">Om</a>
+    <a href="https://kirker.danbolt.no/">Brukerveiledninger</a>
     <a href="/#kontakt" class="kontakt">Kontakt</a>
   </nav>
 </header>'''
@@ -57,7 +57,7 @@ def side(path, title, desc, h1_crumb, graph_extra, body, og_image='https://danbo
 <meta property="og:image" content="{og_image}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
-<meta name="theme-color" content="#25211f">
+<meta name="theme-color" content="#1b2c46">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/skrifter/cormorant-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/side.css">
