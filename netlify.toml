@@ -15,6 +15,11 @@
 # Gamle adresser fra forrige versjon av nettstedet sendes permanent (301)
 # til riktig del av den nye forsiden. Adresser som ikke finnes gir ekte 404.
 [[redirects]]
+  from = "/book-online"
+  to = "/radgivning/"
+  status = 301
+
+[[redirects]]
   from = "/kartlegging"
   to = "/nytt-lydanlegg-i-kirken/"
   status = 301
