@@ -8,11 +8,11 @@ HEAD_NAV = '''<header class="topp">
   <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
   <nav id="meny" aria-label="Hovedmeny">
     <a href="/kirkelydpakken/">Kirkelydpakken</a>
-    <a href="https://kirker.danbolt.no/">Installasjoner</a>
     <a href="/nytt-lydanlegg-i-kirken/">Nytt lydanlegg</a>
     <a href="/radgivning/">Rådgivning</a>
     <a href="/blogg/">Fagstoff</a>
     <a href="/#om">Om</a>
+    <a href="https://kirker.danbolt.no/">Brukerveiledninger</a>
     <a href="/#kontakt" class="kontakt">Kontakt</a>
   </nav>
 </header>'''
