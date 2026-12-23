@@ -29,16 +29,16 @@ function tegn(){
   if(!W)return;
   var gulv=8.4*m,X=function(x){return 1+x*m;},Y=function(y){return gulv-y*m;},nivaa=Math.max(0,1-t/rt());
   c.clearRect(0,0,W,H);c.font=(smal?13:14)+"px Manrope, sans-serif";c.lineWidth=1;
-  c.beginPath();ROM.forEach(function(p,i){c[i?'lineTo':'moveTo'](X(p[0]),Y(p[1]));});c.closePath();c.fillStyle='#2f2a27';c.fill();c.strokeStyle='#8b8076';c.stroke();
+  c.beginPath();ROM.forEach(function(p,i){c[i?'lineTo':'moveTo'](X(p[0]),Y(p[1]));});c.closePath();c.fillStyle='#2a4060';c.fill();c.strokeStyle='#8fa0b5';c.stroke();
   c.beginPath();for(var b=6;b<21;b+=1.65){c.moveTo(X(b),gulv);c.lineTo(X(b),Y(.95));c.moveTo(X(b),Y(.45));c.lineTo(X(b-.5),Y(.45));c.lineTo(X(b-.5),gulv);}c.stroke();
   if(t>0&&nivaa>0){
     c.strokeStyle='rgba(220,179,110,'+(.1+.85*nivaa).toFixed(3)+')';c.lineWidth=smal?1.5:2;c.lineCap='round';c.beginPath();
     straler.forEach(function(s){c.moveTo(X(s.x),Y(s.y));c.lineTo(X(s.x)-s.dx*(smal?4:8),Y(s.y)+s.dy*(smal?4:8));});c.stroke();
   }
-  c.fillStyle='#f4f5f3';c.beginPath();c.arc(X(KILDE[0]),Y(KILDE[1]),smal?4:7,0,7);c.fill();
+  c.fillStyle='#f8f4eb';c.beginPath();c.arc(X(KILDE[0]),Y(KILDE[1]),smal?4:7,0,7);c.fill();
   var topp=gulv+50,bunn=H-34,h=bunn-topp,TX=function(s){return 1+s/AKSE*(W-2);},TY=function(s){return topp+Math.min(1,s/rt())*h;};
-  tekst(smal?'Lydnivå':'Hvor mye av lyden som er igjen',1,gulv+30);tekst(Math.min(t,rt()).toFixed(1).replace('.',',')+' s',W-1,gulv+30,'right','#f4f5f3');
-  c.lineWidth=1;c.strokeStyle='#8b8076';c.beginPath();c.moveTo(1,bunn+.5);c.lineTo(W-1,bunn+.5);c.stroke();
+  tekst(smal?'Lydnivå':'Hvor mye av lyden som er igjen',1,gulv+30);tekst(Math.min(t,rt()).toFixed(1).replace('.',',')+' s',W-1,gulv+30,'right','#f8f4eb');
+  c.lineWidth=1;c.strokeStyle='#8fa0b5';c.beginPath();c.moveTo(1,bunn+.5);c.lineTo(W-1,bunn+.5);c.stroke();
   for(var s=0;s<=4;s++)tekst(s+' s',TX(s),H-10,s?'center':'left');
   c.setLineDash([3,5]);c.beginPath();c.moveTo(TX(0),TY(0));c.lineTo(TX(rt()),bunn);c.stroke();c.setLineDash([]);
   var na=Math.min(t,rt());
