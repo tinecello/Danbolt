@@ -119,3 +119,10 @@ main{padding:44px 22px 72px}
 .tidslyd{background:#1b2c46;color:#f8f4eb;padding:34px 34px 28px;margin:36px 0 44px}.tidslyd h3{margin:0 0 20px;font-size:34px}.tl-valg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}.tl-valg button{font:500 15px 'Manrope',sans-serif;min-height:44px;padding:11px 20px;border:1px solid #8fa0b5;background:transparent;color:#f8f4eb;cursor:pointer}.tl-valg button[aria-pressed=true]{background:#f8f4eb;color:#1b2c46}.tl-valg button:focus-visible{outline-color:var(--messing)}.tidslyd svg{display:block;width:100%;height:auto}.tidslyd svg text{font:400 13px 'Manrope',sans-serif;fill:#ded8d1}.tidslyd .tl-svar{font-size:19px;line-height:1.5;min-height:3em;margin:18px 0 6px}.tidslyd .tl-note{font-size:14px;line-height:1.6;color:#ded8d1;margin:0}
 .systemfelt{background:#eee7d9;padding:48px 44px 28px;margin-top:48px}
 @media(max-width:760px){.tidslyd{margin-left:-22px;margin-right:-22px;padding:30px 22px}.systemfelt{margin-left:-22px;margin-right:-22px;padding:36px 22px 20px}}
+
+/* Koblingspunktene på /kirkelydpakken/ */
+.kobling{max-width:1120px;scroll-margin-top:110px}.kobling>p{max-width:760px}
+.kobling-kort{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:34px 0 20px}.kobling-kort figure{margin:0}
+.kobling-kort img{aspect-ratio:4/3;object-fit:cover}.kobling-kort figcaption{font-size:16px;line-height:1.65;color:#4a5363;margin-top:16px}
+.kobling-kort strong{display:block;font-size:18px;color:#1b2c46;margin-bottom:6px}.kobling-kort span{display:block;font-size:14px;color:#596274;margin-top:8px}
+@media(max-width:760px){.kobling-kort{grid-template-columns:1fr;gap:36px}}
