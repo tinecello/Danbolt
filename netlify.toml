@@ -20,6 +20,21 @@
   status = 301
 
 [[redirects]]
+  from = "/booking"
+  to = "/#kontakt"
+  status = 301
+
+[[redirects]]
+  from = "/tjenester"
+  to = "/radgivning/"
+  status = 301
+
+[[redirects]]
+  from = "/blog"
+  to = "/blogg/"
+  status = 301
+
+[[redirects]]
   from = "/kartlegging"
   to = "/nytt-lydanlegg-i-kirken/"
   status = 301
@@ -35,7 +50,12 @@
   status = 301
 
 # Artikler som har fått ny adresse. NS 8175-artikkelen om skolebygg er utgått
-# og gir bevisst 404.
+# og sendes til artikkelen om etterklang.
+[[redirects]]
+  from = "/blogg/ns8175-etterklangskrav"
+  to = "/blogg/etterklang-og-taletydelighet/"
+  status = 301
+
 [[redirects]]
   from = "/blogg/absorpsjon-vs-diffusjon"
   to = "/blogg/etterklang-og-taletydelighet/"
